@@ -2234,17 +2234,18 @@ function spawn(boss){
   var sh=new THREE.Mesh(window._shGeo||(window._shGeo=new THREE.CircleGeometry(.38,16)),
     window._shMat||(window._shMat=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false})));
   sh.rotation.x=-Math.PI/2;sh.position.y=.02;sh.visible=false;
-  var _lane=[-.66,-.24,0,.24,.66][Math.floor(rnd()*5)],ang=_lane+(rnd()-.5)*.2,dist=zRand(5.0,7.8);
+  var _dirs=[0,Math.PI/2,Math.PI,-Math.PI/2],_cnt=[0,0,0,0];for(var _zi=0;_zi<Z.length;_zi++){var _zz=Z[_zi];if(!_zz||_zz.dead||!_zz.g)continue;var _ax=_zz.g.position.x-PL.x,_az=_zz.g.position.z-PL.z;if(Math.hypot(_ax,_az)>26)continue;var _qi=Math.round(Math.atan2(_ax,-_az)/(Math.PI/2));_qi=((_qi%4)+4)%4;_cnt[_qi]++}var _di=0;for(var _q=1;_q<4;_q++)if(_cnt[_q]<_cnt[_di])_di=_q;var dist=zRand(5.2,8.4);var _off=((_cnt[_di]===0?-1.35:1.35)+(rnd()-.5)*.7)/dist;var ang=_dirs[_di]+_off;
   // a zombie must not be born inside a car, a crate or a barrier: keep the fan, but pick the
   // candidate spot with the most clearance (first one that is clearly free wins)
   var _sx=PL.x+Math.sin(ang)*dist,_sz=PL.z-Math.cos(ang)*dist;
+  for(var _nz=0;_nz<6;_nz++){var _near=false;for(var _k2=0;_k2<Z.length;_k2++){var _o2=Z[_k2];if(!_o2||_o2.dead||!_o2.g)continue;if(Math.hypot(_o2.g.position.x-_sx,_o2.g.position.z-_sz)<1.9){_near=true;break}}if(!_near)break;var _a2=Math.atan2(_sx-PL.x,-(_sz-PL.z))+(rnd()<.5?-.38:.38),_d2=Math.hypot(_sx-PL.x,_sz-PL.z);_sx=PL.x+Math.sin(_a2)*_d2;_sz=PL.z-Math.cos(_a2)*_d2;}
   if(window.obsSD){
     var _bs=-9,_bx=_sx,_bz=_sz;
     for(var _at=0;_at<12;_at++){
       var _sd=window.obsSD(_sx,_sz);
       if(_sd>_bs){_bs=_sd;_bx=_sx;_bz=_sz}
       if(_sd>0.55)break;
-      var _ln=[-.66,-.24,0,.24,.66][Math.floor(rnd()*5)]+(rnd()-.5)*.2,_ds=zRand(4.6,8.4);
+      var _ln=[0,Math.PI/2,Math.PI,-Math.PI/2][Math.floor(rnd()*4)]+(rnd()-.5)*.5,_ds=zRand(4.6,8.4);
       _sx=PL.x+Math.sin(_ln)*_ds;_sz=PL.z-Math.cos(_ln)*_ds;
     }
     _sx=_bx;_sz=_bz;window._lastSpawnSD=+_bs.toFixed(2);
