@@ -2273,6 +2273,26 @@ function hitDust(p,col,sc){smoketex();
   sp.userData.v=new THREE.Vector3((rnd()-.5)*.9,.5+rnd()*.6,-(rnd()*.5)).applyQuaternion(C.quaternion);
   sp.userData.l=.22;sp.userData.puff=1;sp.userData.oc=.50;S.add(sp);parts.push(sp)}
 var ray=new THREE.Raycaster(),hv=new THREE.Vector3();
+// soft aim assist: a shot bends a few degrees toward a zombie you are already pointing near.
+// A thumb on a 6-inch screen cannot hold a 1-degree window, so without this every fight reads as a miss.
+// It only engages inside a narrow cone, and the pull fades to zero at the cone edge.
+var _aaP=new THREE.Vector3(),_aaV=new THREE.Vector3(),_aaBest=new THREE.Vector3();
+function aimAssist(origin,dir){
+  if(window._aaOff)return dir;
+  var cone=0.075,bestA=cone,best=null;   // ~4.3 degrees, fades out at the edge
+  for(var i=0;i<Z.length;i++){var z=Z[i];if(!z||!z.g||z.dead)continue;
+    if(z.g.position.distanceTo(origin)>36)continue;
+    for(var k=0;k<2;k++){
+      if(k===0){if(!z.head)continue;z.head.getWorldPosition(_aaP)}
+      else{_aaP.set(z.g.position.x,.95,z.g.position.z)}
+      _aaV.copy(_aaP).sub(origin);if(_aaV.lengthSq()<1e-4)continue;_aaV.normalize();
+      var dot=_aaV.dot(dir);if(dot<=0)continue;
+      var ang=Math.acos(Math.min(1,dot));
+      if(ang<bestA){bestA=ang;_aaBest.copy(_aaV);best=1}}
+  }
+  if(!best)return dir;
+  var t=1-(bestA/cone);var pull=0.9*(1-t*t*t);   // strong near the centre, zero at the edge
+  return dir.clone().lerp(_aaBest,pull).normalize()}
 // ---------- combat
 var _hitExcl=null;
 function hitTest(origin,dir){
@@ -2293,6 +2313,7 @@ function shoot(){
   var _xh=document.getElementById('xh');if(_xh){_xh.classList.add('spread');G.spreadT=.12}
   var origin=new THREE.Vector3();C.getWorldPosition(origin);var baseDir=new THREE.Vector3(0,0,-1).applyQuaternion(C.quaternion);
   var wp0=WEAPONS[G.weapon];
+  baseDir=aimAssist(origin,baseDir);
   for(var pel=0;pel<wp0.pellets;pel++){var dir=baseDir.clone();if(wp0.spread){dir.x+=(rnd()-.5)*wp0.spread;dir.y+=(rnd()-.5)*wp0.spread;dir.z+=(rnd()-.5)*wp0.spread;dir.normalize()}
   _hitExcl=[];for(var pc=0;pc<(wp0.pierce||1);pc++){var h=hitTest(origin,dir);var bh=barrelHit(origin,dir);if(bh&&(!h||bh.d<h.point.distanceTo(origin))){hitBarrel(bh.b,wp0,bh.point);h=null}
   if(h){var z=h.z;var _wpl=(G.upg&&G.upg[G.weapon])||0;var _dm=Math.round((h.head?wp0.hdmg:wp0.dmg)*(1+.12*_wpl)*(wp0.falloff?Math.max(.3,1-h.point.distanceTo(origin)/wp0.falloff):1));z.hp-=_dm;blood(h.point,h.head?16:9,h.head);Audio_.hit(h.head);
