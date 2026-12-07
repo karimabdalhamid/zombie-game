@@ -76,7 +76,9 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 #shopPrev{flex:0 0 38vh;min-height:186px;position:relative;background:transparent}
 #shopPrev .pinfo{position:absolute;left:14px;right:14px;bottom:4px;display:flex;justify-content:space-between;align-items:flex-end;font:800 15px 'Cairo',sans-serif;text-shadow:0 2px 8px #000,0 0 3px #000;pointer-events:none}
 #shopList{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#05070bf7,#04060afd);border-top:1px solid #ffd23c55;padding:6px 12px calc(var(--sab) + 10px)}
-#tiers{display:flex;gap:6px;margin:2px 0 6px}
+#tierLbl{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0;font:800 12px 'Cairo',sans-serif;color:#e8eef5}
+#tierHint{font-weight:600;color:#8b95a1}
+#tiers{display:flex;gap:6px;margin:4px 0 6px}
 #tiers .tb{flex:1;padding:9px 0;border-radius:9px;border:1px solid #ffffff2e;background:#ffffff12;color:#cfd8e2;font:800 13px 'Cairo',sans-serif;text-align:center}
 #tiers .tb.on{background:#ffd23c;color:#111;border-color:#ffd23c}
 #shh{display:flex;justify-content:space-between;align-items:center;font:800 16px 'Cairo',sans-serif;gap:8px}
@@ -2395,6 +2397,7 @@ function shopRender(){var h='<div id="shh"><span>المتجر</span><span style=
   h+='<div id="shnxt">الموجة <b>'+_nw+'</b> · <b>'+_nt+'</b> '+( _nb?'زعيم':'زومبي')+(_nbr?' · منهم <b>'+_nbr+'</b> بروت':'')+((!_nb&&screamQuota(_nw))?' · <b>'+screamQuota(_nw)+'</b> زاعقة':'')+'</div>';
   h+='<div id="shopPrev"><div class="pinfo"><span id="pvName"></span><span id="pvPrice" style="color:#ffd23c"></span></div></div>';
   h+='<div id="shopList">';
+  h+='<div id="tierLbl"><span>جودة الرسم</span><span id="tierHint">أخف = أسرع</span></div>';
   h+='<div id="tiers">'+['high','med','low'].map(function(t){return '<div class="tb'+(TIER===t?' on':'')+'" data-t="'+t+'">'+TIERS[t].name+'</div>'}).join('')+'</div>';
   ['m4','smg','sg','awp'].forEach(function(id){var w=WEAPONS[id],own=G.unlocked.indexOf(id)>=0;
     h+=shopRow(w.name,w.desc+' | ضرر '+w.dmg+(w.pellets>1?' ×'+w.pellets:'')+' | '+w.mag+' طلقة',w.price,own?(G.weapon==id?'eq':'owned'):'buy','w:'+id,'w:'+id)});
