@@ -396,7 +396,7 @@ addEventListener('resize',function(){landAdjust()});setTimeout(landAdjust,0);set
 var composer=new THREE.EffectComposer(R);
 composer.addPass(new THREE.RenderPass(S,C));
 var gunPass=new THREE.RenderPass(GS,GC);gunPass.clear=false;gunPass.clearDepth=true;composer.addPass(gunPass);
-var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(Math.max(1,W>>2),Math.max(1,H>>2)),.25,.35,.95);composer.addPass(bloom);
+var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(Math.max(1,W>>1),Math.max(1,H>>1)),.42,.55,.88);composer.addPass(bloom);
 var grade=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=c.rgb*vec3(1.04,1.0,.96)+vec3(-.004,.001,.010)*(1.0-c.rgb);gl_FragColor=c;}'});
 composer.addPass(grade);
 composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
@@ -3084,7 +3084,7 @@ var TIER=(function(){try{if(localStorage.getItem('ztv')!=='4'){localStorage.setI
 function setTier(t,manual){if(!TIERS[t])return;TIER=t;if(manual)try{localStorage.setItem('ztier',t)}catch(e){}
   var c=TIERS[t];AQ.q=(manual===true)?c.q:Math.min(AQ.q,c.q);AQ.pr=Math.min(window.devicePixelRatio||1,c.pr);
   if(moon&&moon.shadow){moon.shadow.mapSize.set(c.shadow||512,c.shadow||512);if(moon.shadow.map){moon.shadow.map.dispose();moon.shadow.map=null}}
-  if(bloom)bloom.enabled=!!c.bloom;if(film)film.enabled=false;if(vig)vig.enabled=false;
+  if(bloom){bloom.enabled=!!c.bloom;if(t==='high'){bloom.strength=.42;bloom.radius=.55;bloom.threshold=.88}else{bloom.strength=.25;bloom.radius=.35;bloom.threshold=.95}}if(film)film.enabled=(t==='high');if(vig)vig.enabled=(t==='high');
   applyQ();if(G.shopOpen)shopRender()}
 // ---------- shop 3D preview
 var PS=new THREE.Scene();PS.background=(function(){var c=document.createElement('canvas');c.width=4;c.height=128;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#0b121c');g.addColorStop(.62,'#131c28');g.addColorStop(.74,'#26354a');g.addColorStop(.80,'#16202c');g.addColorStop(1,'#070a0e');x.fillStyle=g;x.fillRect(0,0,4,128);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
