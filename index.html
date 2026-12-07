@@ -3034,7 +3034,7 @@ window.shopPreview=function(key){
   if(window._pvT===undefined)window._pvT=0;
 };
 function shopPreviewRect(){var e=_el('shopPrev');if(!e||!G.shopOpen)return null;var r=e.getBoundingClientRect();if(r.width<8||r.height<8)return null;
-  var dpr=R.getPixelRatio();return {x:Math.round(r.left*dpr),y:Math.round((H-r.bottom)*dpr),w:Math.round(r.width*dpr),h:Math.round(r.height*dpr),aspect:r.width/r.height}}
+  return {x:Math.round(r.left),y:Math.round(H-r.bottom),w:Math.round(r.width),h:Math.round(r.height),aspect:r.width/r.height}}
 
 // ---------- weapon detail screen (Dead Target style sheet)
 window.openWDet=function(kind){
@@ -3076,7 +3076,7 @@ window.openWDet=function(kind){
 };
 window.closeWDet=function(){var el=document.getElementById('wdet');if(el){el.classList.remove('open');el.innerHTML=''}document.body.classList.remove('wdeton')};
 function wdetPreviewRect(){var e=document.getElementById('wdetPrev');if(!e||!document.body.classList.contains('wdeton'))return null;var r=e.getBoundingClientRect();if(r.width<8||r.height<8)return null;
-  var dpr=R.getPixelRatio();return {x:Math.round(r.left*dpr),y:Math.round((H-r.bottom)*dpr),w:Math.round(r.width*dpr),h:Math.round(r.height*dpr),aspect:r.width/r.height}}
+  return {x:Math.round(r.left),y:Math.round(H-r.bottom),w:Math.round(r.width),h:Math.round(r.height),aspect:r.width/r.height}}
 
 // ---------- missions + rank sheet
 window._missClaimed={};
