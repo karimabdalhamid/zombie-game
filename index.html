@@ -3501,7 +3501,7 @@ window._vmAKMTick=function(){
 
 function render(){
   try{if(window._vmAKMTick)window._vmAKMTick()}catch(e){}
-  if(NOPOST){R.clear();R.render(S,C);if(!window.TPS){R.clearDepth();R.render(GS,GC)}}else{film.uniforms.time.value=T%97;composer.render()}
+  if(NOPOST){R.clear();R.render(S,C);R.clearDepth();R.render(GS,GC)}else{film.uniforms.time.value=T%97;composer.render()}
   var pr=shopPreviewRect()||wdetPreviewRect();
   if(pr){window._pvT=(window._pvT||0)+0.016;pHolder.rotation.y=-.55+Math.sin(window._pvT*.6)*.5;
     R.setScissorTest(true);R.setViewport(pr.x,pr.y,pr.w,pr.h);R.setScissor(pr.x,pr.y,pr.w,pr.h);
