@@ -1,0 +1,139 @@
+{
+ "note": "Append new assets here as they are added. Licence text rule: if a source page and the files disagree, the stricter licence is used.",
+ "items": [
+  {
+   "asset": "Zombie characters Zombiegirl (W Kurniawan), Yaku (J Ignite), Copzombie (L Actisdato) and zombie animations",
+   "author": "Adobe Mixamo",
+   "licence": "Mixamo terms (free use in games, no redistribution of raw assets)",
+   "source": "https://www.mixamo.com"
+  },
+  {
+   "asset": "M4A1 assault rifle model",
+   "author": "BigWhyaaa (OpenGameArt user)",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/m4a1-assault-rifle"
+  },
+  {
+   "asset": "First-person arms (rigged)",
+   "author": "para (MakeHuman based)",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/fps-arms-rigged-only"
+  },
+  {
+   "asset": "Gunshot sounds (rifle, shotgun)",
+   "author": "Vincent Sevedge, 2009",
+   "licence": "CC BY 3.0",
+   "source": "https://opengameart.org/content/gunshot-sounds"
+  },
+  {
+   "asset": "16 Monster Growls",
+   "author": "starninjas",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/16-monster-growls"
+  },
+  {
+   "asset": "Metal footsteps on concrete",
+   "author": "Thimras",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/metal-footsteps-on-concrete"
+  },
+  {
+   "asset": "Street props, 3D models and some textures",
+   "author": "Poly Haven contributors",
+   "licence": "CC0",
+   "source": "https://polyhaven.com"
+  },
+  {
+   "asset": "Road, sidewalk and brick facade textures (Road002, Concrete034, Bricks051)",
+   "author": "ambientCG",
+   "licence": "CC0",
+   "source": "https://ambientcg.com"
+  },
+  {
+   "asset": "Three.js",
+   "author": "three.js authors",
+   "licence": "MIT",
+   "source": "https://threejs.org"
+  },
+  {
+   "asset": "Reload sounds (gun_reload)",
+   "author": "StarNinjas",
+   "licence": "CC0 (credit appreciated)",
+   "source": "https://opengameart.org/content/gun-reload-starninjas"
+  },
+  {
+   "asset": "Pain and death grunts (hurt sounds, cut from pack)",
+   "author": "Pompei2",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/grunts-male-death-and-pain"
+  },
+  {
+   "asset": "Footstep samples (cut from Metal footsteps on concrete)",
+   "author": "Thimras",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/metal-footsteps-on-concrete"
+  },
+  {
+   "asset": "Breathing (low health loop)",
+   "author": "greatnomadicseal",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/breathing"
+  },
+  {
+   "asset": "Wet towel on body (flesh impact hits)",
+   "author": "Iwan Gabovitch (qubodup)",
+   "licence": "Page says CC0; the pack's info file says MIT/zlib/BSD, so MIT/zlib/BSD is treated as binding. Copyright 2009 Iwan Gabovitch",
+   "source": "https://opengameart.org/content/40-wet-towel-clubpoundhitattack-sounds"
+  },
+  {
+   "asset": "Busy but Calm Street (ambient street bed)",
+   "author": "SkyleTheFrench",
+   "licence": "CC0",
+   "source": "https://opengameart.org/content/busy-but-calm-street"
+  },
+  {
+   "asset": "Asphalt 02 texture (road, highway surface)",
+   "author": "Poly Haven",
+   "licence": "CC0",
+   "source": "https://polyhaven.com/a/asphalt_02"
+  },
+  {
+   "asset": "Brick Wall 02 texture (ruined walls, frozen-street buildings)",
+   "author": "Poly Haven",
+   "licence": "CC0",
+   "source": "https://polyhaven.com/a/brick_wall_02"
+  },
+  {
+   "asset": "Concrete Floor Worn 001 texture (industrial yard ground)",
+   "author": "Poly Haven",
+   "licence": "CC0",
+   "source": "https://polyhaven.com/a/concrete_floor_worn_001"
+  },
+  {
+   "name": "WRAD Arms (first-person arms, rigged)",
+   "author": "wriks",
+   "licence": "CC0",
+   "source": "https://wriks.itch.io/wrad-arms (repo https://github.com/wwwriks/wrad-arms)",
+   "files": [
+    "tex/wrad/arms.glb",
+    "tex/wrad/albedo_dark.png"
+   ]
+  },
+  {
+   "name": "Fps Rig AKM (AKM rifle with both arms rigged, idle/reload/shoot clips)",
+   "author": "J-Toastie",
+   "licence": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
+   "source": "https://poly.pizza/m/U6l6wjxFhC (file https://static.poly.pizza/c2ff5873-788f-42ac-b562-c6a530114671.glb)",
+   "files": [
+    "tex/fpsakm/akm_rig.glb"
+   ],
+   "changes": "Converted to the first-person viewmodel: scene recentred on its own bounding box, rotated to point down -Z, scaled to 0.014, materials recoloured and retuned (dark sleeve 0x0b0d10, dark skin 0x4a3223, near-black glove 0x0a0c0f, wood 0x4a2818, bakelite 0x6a3220, metal 0x2a2f36 with metalness 0.55 / roughness 0.42 / envMapIntensity 0.35), viewmodel lights cut to one warm directional plus a weak hemisphere, Idle clip driven by an AnimationMixer."
+  },
+  {
+   "asset": "Cairo font (Arabic + Latin woff2)",
+   "author": "Mohamed Gaber / Google Fonts",
+   "licence": "SIL Open Font License 1.1",
+   "source": "https://fonts.google.com/specimen/Cairo"
+  }
+ ]
+}
