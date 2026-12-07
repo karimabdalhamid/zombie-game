@@ -3681,4 +3681,16 @@ el('credx').addEventListener('pointerdown',function(e){e.preventDefault();e.stop
   on('ppload',function(){var b=document.getElementById('impbox');if(b)window.onImportJson(b.value)});
 })();
 </script>
+<div id="rotHint" style="position:fixed;inset:0;z-index:99999;background:#0b0d10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f5c451;font-family:Cairo,system-ui,sans-serif;text-align:center;padding:24px">
+  <div style="font-size:52px;line-height:1">&#128241;&#8635;</div>
+  <div style="font-size:21px;font-weight:700">لف الموبايل بالعرض</div>
+  <div style="font-size:14px;color:#9aa3ad;line-height:1.6">اللعبة معمولة للوضع الأفقي<br>لف الجهاز وارجع تاني</div>
+  <button id="rotSkip" style="margin-top:8px;padding:10px 22px;border-radius:10px;border:1px solid #f5c451;background:transparent;color:#f5c451;font-family:inherit;font-size:15px">كمّل كذا</button>
+</div>
+<script>
+(function(){var h=document.getElementById('rotHint'),b=document.getElementById('rotSkip'),off=false;if(!h)return;
+ function u(){var portrait=window.innerHeight>window.innerWidth;h.style.display=(portrait&&!off)?'flex':'none';}
+ b&&b.addEventListener('click',function(){off=true;u();});
+ u();window.addEventListener('resize',u);window.addEventListener('orientationchange',function(){off=false;setTimeout(u,150)});})();
+</script>
 </body></html>
