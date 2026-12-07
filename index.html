@@ -3006,7 +3006,7 @@ function pvModel(kind){
     var c2=new THREE.Mesh(new THREE.BoxGeometry(.032,.09,.008),new THREE.MeshStandardMaterial({color:0xc02020,roughness:.5,emissive:0x400000}));
     bd.position.z=.056;c1.position.z=.068;c2.position.z=.068;g2.add(bx2);g2.add(bd);g2.add(c1);g2.add(c2);return g2}
   var src={m4:window._gunM4,sg:window._gunSG,smg:window._gunMP7,awp:window._gunAWP}[kind]||window._gunM4;
-  var c=src.clone(true);c.visible=true;['handT','handS'].forEach(function(n){var h=c.getObjectByName(n);if(h)h.visible=false});
+  var c=src.clone(true);c.visible=true;c.traverse(function(o){if(o.isMesh)o.visible=true});['handT','handS'].forEach(function(n){var h=c.getObjectByName(n);if(h)h.visible=false});
   c.traverse(function(o){if(o.isSkinnedMesh)o.visible=false});
   c.traverse(function(o){if(o.isMesh&&o.geometry&&o.geometry.type=='PlaneGeometry'&&o.material&&o.material.isMeshBasicMaterial)o.visible=false});
   return c}
