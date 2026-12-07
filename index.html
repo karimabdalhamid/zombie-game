@@ -803,7 +803,7 @@ var OGA={ready:false,clips:{},models:[]};
  var files={Idle:'ZombieIdle',Walk:'ZombieWalk',Run:'ZombieRun',Attack:'ZombieAttack'};
  var lateFiles={Hit:'ZombieHitReaction',Death:'ZombieDeath',Scream:'ZombieScream',Spawn:'ZombieSpawnStandUp'};
  var todo=chars.length+Object.keys(files).length,done=0;
- function tick(){if(++done==todo){buildTexv();OGA.ready=true;tryReady();setTimeout(function(){LATE.forEach(function(n){oneChar(n,function(){buildTexv()})})},5000);setTimeout(function(){Object.keys(lateFiles).forEach(function(k){L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+lateFiles[k]+'.fbx',function(a){animBody(k,a);try{(window.Z||[]).forEach(function(z){if(z&&z.A&&z.mxs&&!z.A[k])z.A[k]=z.mxs.map(function(m){return m.clipAction(OGA.clips[k])})})}catch(e){}},undefined,function(e){console.error('late anim fail '+k)})})},6000)}}
+ function tick(){if(++done==todo){buildTexv();OGA.ready=true;tryReady();setTimeout(function(){LATE.forEach(function(n){oneChar(n,function(){buildTexv()})})},1500);setTimeout(function(){Object.keys(lateFiles).forEach(function(k){L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+lateFiles[k]+'.fbx',function(a){animBody(k,a);try{(window.Z||[]).forEach(function(z){if(z&&z.A&&z.mxs&&!z.A[k])z.A[k]=z.mxs.map(function(m){return m.clipAction(OGA.clips[k])})})}catch(e){}},undefined,function(e){console.error('late anim fail '+k)})})},2000)}}
  function buildTexv(){var store=OGA.texv||{};OGA.models.forEach(function(cm){if(cm._v)return;cm._v=1;cm.model.traverse(function(x){if(x.isMesh){var ms=Array.isArray(x.material)?x.material:[x.material];ms.forEach(function(m){if(m.map&&m.map.image&&m.map.image.width){var key=(m.name||'')+'|'+m.map.uuid;if(!store[key]){if(!/hair|lash|glass|eye|brow|teeth/i.test(m.name||'')){var v=grungeVariants(m.map,/Body|FuzZombie|Skin|Head|yaku|Ch\d/i.test(m.name||''),3,256);if(v)store[key]=v}}}})}})});OGA.texv=store}
  function unifyRig(o){var sm=[];o.traverse(function(x){if(x.isSkinnedMesh)sm.push(x)});if(sm.length<2)return;
   var master=sm[0].skeleton,byName={};master.bones.forEach(function(b){byName[b.name]=b});
@@ -2874,7 +2874,7 @@ function step(dt){if(G.alive&&!G.shopOpen&&!G.paused)G.waveT=(G.waveT||0)+dt;
   Z.forEach(function(z){
     z.mxs.forEach(function(m){m.update(dt)});
     var p=z.g.position;
-    if(z.dead){z.dt+=dt;if(z.g.rotation.x)z.g.rotation.x=0;if(z.lungeT>0)z.lungeT=0;if(z.lungeW>0)z.lungeW=0;if(z._eye)for(var _ek=0;_ek<z._eye.length;_ek++)z._eye[_ek].scale.setScalar(1);if(z._glow)_eyeGlowOff(z);
+    if(z.dead){z.dt+=dt;if(z.A&&z.A.Death){if(z.g.rotation.x)z.g.rotation.x=0}else{/*no Death clip yet (still downloading): topple the body so a kill never looks frozen*/if(z.fallT===undefined){z.fallT=0;z.fallDir=rnd()<.5?1:-1;z.fallAmt=1.32+rnd()*.18}if(z.fallT<.9){z.fallT+=dt;var _fk=Math.min(1,z.fallT/.55);var _fe=_fk*_fk*(3-2*_fk);z.g.rotation.x=z.fallDir*z.fallAmt*_fe;z.g.position.y=-0.10*_fe}}if(z.lungeT>0)z.lungeT=0;if(z.lungeW>0)z.lungeW=0;if(z._eye)for(var _ek=0;_ek<z._eye.length;_ek++)z._eye[_ek].scale.setScalar(1);if(z._glow)_eyeGlowOff(z);
       if(z.dieStyle===1&&!z.dieStarted&&z.dt>.28){z.dieStarted=true;if(z.A.Death)z.A.Death.forEach(function(a){a.timeScale=2.3+rnd()*.3});play(z,'Death',false,.08)}
       if(z.dieYaw!==undefined&&z.dt<.6)z.g.rotation.y+=(z.dieYaw-z.g.rotation.y)*Math.min(1,dt*9);
       if(z.dieSlide&&z.dt<.5){var sl=z.dieSlide*dt*1.6;z.g.position.x+=Math.cos(z.g.rotation.y)*sl;z.g.position.z-=Math.sin(z.g.rotation.y)*sl}
