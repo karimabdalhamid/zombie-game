@@ -471,7 +471,7 @@ var winLit=[],winDark=[];
 (function(){
  var n=220,pos=new Float32Array(n*3);for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=Math.random()*7;pos[i*3+2]=-(2.6+Math.random()*23.4)}
  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));window.dust=null;
- var v=document.createElement('div');v.style.cssText='position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%);z-index:2';document.body.appendChild(v)})();
+ var v=document.createElement('div');v.style.cssText='position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,.38) 100%);z-index:2';document.body.appendChild(v)})();
 // ---------- state
 var Z=[],models={},clock=new THREE.Clock(),T=0,parts=[],lamps=[];
 function landAdjust(){var L=W>H;window._gx=L?.215:.10;window._gy=L?-.225:-.20;G.pitchOff=L?-.14:0;window._gunScale=L?1.24:.78;try{gun.scale.setScalar(window._gunScale)}catch(e){};try{GC.aspect=W/H;GC.updateProjectionMatrix()}catch(e){}}
@@ -752,14 +752,16 @@ var OGA={ready:false,clips:{},models:[]};
    sm[i].bind(new THREE.Skeleton(nb,s.boneInverses),sm[i].bindMatrix);
    for(var r in roots)roots[r].removeFromParent()}}
  function oneChar(n,done){
-  L.load('mixamo/chars/characters/'+n+'_TPose.fbx',function(o){
+  var _ok=function(o){
    o.traverse(function(c){if(c.isBone)c.name=c.name.replace(/^mixamorig\d+/,'mixamorig')});
    o.traverse(function(c){if(c.isMesh)c.frustumCulled=false});
    o.traverse(function(c){if(!c.isMesh&&!c.isSkinnedMesh)return;var _ms=Array.isArray(c.material)?c.material:[c.material];_ms.forEach(function(m){if(!m||!m.color)return;m.color.setRGB(.155,.165,.175);if(m.specular)m.specular.setRGB(.015,.015,.015);if(m.shininess!==undefined)m.shininess=5;if(m.emissiveIntensity!==undefined&&m.emissiveIntensity>.2)m.emissiveIntensity=.2})});
    var b=new THREE.Box3().setFromObject(o);
    if(!OGA.model){OGA.model=o;OGA.h=b.max.y-b.min.y}
    OGA.models.push({name:n,model:o,h:b.max.y-b.min.y});
-   done()},undefined,function(e){console.error('char fail '+n);done()})}
+   done()};
+  if(false&&n==='Adam'){new THREE.GLTFLoader().load('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},undefined,function(e){console.error('char fail '+n);done()});return}
+  L.load('mixamo/chars/characters/'+n+'_TPose.fbx',_ok,undefined,function(e){console.error('char fail '+n);done()})}
  chars.forEach(function(n){oneChar(n,tick)});
  Object.keys(files).forEach(function(k){
   L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+files[k]+'.fbx',function(a){
@@ -780,9 +782,10 @@ function makePlayer(){
   if(!pick){var ms=OGA.models.slice().sort(function(a,b){return (b.h||0)-(a.h||0)});pick=ms[0]}
   if(!pick)return;
   var o=SkeletonUtils.clone(pick.model);
+  o.traverse(function(c){if(!c.isMesh&&!c.isSkinnedMesh)return;var _ms=Array.isArray(c.material)?c.material:[c.material];_ms.forEach(function(m){if(!m||!m.color)return;m.color.multiplyScalar(.62);if(m.color.r!==undefined){m.color.r=Math.min(1,m.color.r*1.10);m.color.b=Math.max(0,m.color.b*0.86)}})});
   var g=new THREE.Group();var sc=1.8/(pick.h||1.8);o.scale.setScalar(sc);o.position.y=0;g.add(o);S.add(g);
   o.traverse(function(c){if(c.isMesh)c.frustumCulled=false});
-  o.traverse(function(m){if(!m.isSkinnedMesh||!m.skeleton)return;
+  if(pick.name!=='Adam')o.traverse(function(m){if(!m.isSkinnedMesh||!m.skeleton)return;
     try{var nb=m.skeleton.bones.map(function(bn){return o.getObjectByName(bn.name)||bn});
       m.skeleton=new THREE.Skeleton(nb,m.skeleton.boneInverses);m.bindMode='attached'}catch(e){}});
   var bones={};o.traverse(function(c){if(c.isBone)bones[c.name.replace(/^mixamorig/,'')]=c});
@@ -793,7 +796,7 @@ function makePlayer(){
   if(A.Idle){A.Idle.play()}
   PLR={g:g,o:o,mixer:mixer,A:A,bones:bones,act:'Idle',pick:pick.name};
   computePose();
-  try{PLR.o.traverse(function(m){if(!m.isSkinnedMesh||!m.skeleton)return;
+  if(pick.name!=='Adam')try{PLR.o.traverse(function(m){if(!m.isSkinnedMesh||!m.skeleton)return;
     var nb=m.skeleton.bones.map(function(bn){var nm=bn.name.replace(/^mixamorig/,'');return bones[nm]||bn});
     m.skeleton=new THREE.Skeleton(nb,m.skeleton.boneInverses);m.bindMode='attached';m.frustumCulled=false});}catch(e){}
   attachHandGun();
