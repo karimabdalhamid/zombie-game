@@ -760,7 +760,7 @@ var OGA={ready:false,clips:{},models:[]};
    if(!OGA.model){OGA.model=o;OGA.h=b.max.y-b.min.y}
    OGA.models.push({name:n,model:o,h:b.max.y-b.min.y});
    done()};
-  if(false&&n==='Adam'){new THREE.GLTFLoader().load('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},undefined,function(e){console.error('char fail '+n);done()});return}
+  if(n==='Adam'){new THREE.GLTFLoader().load('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},undefined,function(e){console.error('char fail '+n);done()});return}
   L.load('mixamo/chars/characters/'+n+'_TPose.fbx',_ok,undefined,function(e){console.error('char fail '+n);done()})}
  chars.forEach(function(n){oneChar(n,tick)});
  Object.keys(files).forEach(function(k){
@@ -791,8 +791,10 @@ function makePlayer(){
   var bones={};o.traverse(function(c){if(c.isBone)bones[c.name.replace(/^mixamorig/,'')]=c});
   var _sk=null;o.traverse(function(m){if(!_sk&&m.isSkinnedMesh&&m.skeleton&&m.skeleton.bones&&m.skeleton.bones.length)_sk=m.skeleton});
   if(_sk)_sk.bones.forEach(function(b){bones[String(b.name).replace(/^mixamorig/,'')]=b});
+  var _Q=null;
+  if(pick.name==='Adam'){_Q={};Object.keys(OGA.clips).forEach(function(k){var c=OGA.clips[k].clone();c.tracks=c.tracks.filter(function(t){return /\.quaternion$/.test(t.name)});_Q[k]=c})}
   var mixer=new THREE.AnimationMixer(o);var A={};
-  ['Idle','Walk','Run'].forEach(function(k){if(OGA.clips[k]){A[k]=mixer.clipAction(OGA.clips[k]);A[k].enabled=true}});
+  ['Idle','Walk','Run'].forEach(function(k){var _c=(_Q&&_Q[k])||OGA.clips[k];if(_c){A[k]=mixer.clipAction(_c);A[k].enabled=true}});
   if(A.Idle){A.Idle.play()}
   PLR={g:g,o:o,mixer:mixer,A:A,bones:bones,act:'Idle',pick:pick.name};
   computePose();
