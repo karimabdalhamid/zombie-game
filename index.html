@@ -517,6 +517,7 @@ var Z=[],models={},clock=new THREE.Clock(),T=0,parts=[],lamps=[];
 function landAdjust(){var L=W>H;window._gx=L?.215:.10;window._gy=L?-.225:-.20;G.pitchOff=L?-.14:0;window._gunScale=L?1.24:.78;try{gun.scale.setScalar(window._gunScale)}catch(e){};try{GC.aspect=W/H;GC.updateProjectionMatrix()}catch(e){}}
 var G={grenades:0,medkits:0,hp:100,kills:0,wave:1,toSpawn:0,spawned:0,mag:30,MAG:30,reload:0,cool:0,alive:true,flashT:0,shake:0,hurt:0,yaw:0,pitch:0,banner:0,waveKills:0,godmode:CAP,started:false,between:0,score:0,coins:0,bossWave:false,kbz:0,upg:{}};
 var GL=new THREE.GLTFLoader();
+function loadGLBz(url,onLoad,onErr){fetch(url+'.gz').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){try{var u8=new Uint8Array(window.fflate.gunzipSync(new Uint8Array(ab)));GL.parse(u8.buffer,url.replace(/[^\/]*$/,''),onLoad,onErr)}catch(e){onErr&&onErr(e)}}).catch(function(){new THREE.GLTFLoader().load(url,onLoad,undefined,onErr)})}
 function load(n){var u='ph/'+n+'/'+n+'.gltf';return fetch('ph/'+n+'/'+n+'.glb.gz').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){return new Promise(function(res){try{var u8=new Uint8Array(window.fflate.gunzipSync(new Uint8Array(ab)));GL.parse(u8.buffer,'ph/'+n+'/',function(g){models[n]=g;res()},function(e){console.error('load fail '+n);res()})}catch(e){console.error('load fail '+n);res()}})}).catch(function(){return new Promise(function(res){GL.load(u,function(g){models[n]=g;res()},undefined,function(e){console.error('load fail '+n);res()})})})}
 function fit(obj,h){var b=new THREE.Box3().setFromObject(obj),s=h/(b.max.y-b.min.y);obj.scale.multiplyScalar(s);b.setFromObject(obj);obj.position.y-=b.min.y;var w=new THREE.Group();w.add(obj);return w}
 var OBSBOX={covered_car:1,concrete_road_barrier:1,wooden_military_crate:1,metal_trash_can:1,fire_hydrant:1,ammo_box:1,barrel_03:1,street_lamp_01:1,old_tyre:0};
@@ -828,7 +829,7 @@ var OGA={ready:false,clips:{},models:[]};
    if(!OGA.model){OGA.model=o;OGA.h=b.max.y-b.min.y}
    OGA.models.push({name:n,model:o,h:b.max.y-b.min.y});
    done()};
-  if(n==='Adam'){new THREE.GLTFLoader().load('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},undefined,function(e){console.error('char fail '+n);done()});return}
+  if(n==='Adam'){loadGLBz('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},function(e){console.error('char fail '+n);done()});return}
   L.load('mixamo/chars/characters/'+n+'_TPose.fbx',_ok,undefined,function(e){console.error('char fail '+n);done()})}
  chars.forEach(function(n){oneChar(n,tick)});
  function animBody(k,a){
@@ -1250,7 +1251,7 @@ window.wpnLook=function(m,top,rim){m.onBeforeCompile=function(sh){
       // v10: WRAD ARMS (CC0, wriks) - real first-person arms with per-finger bones, fitted onto the M4
       (function(){
         window._noWrad=1;if(window._noWrad)return;
-        new THREE.GLTFLoader().load('tex/wrad/arms.glb',function(gl){
+        loadGLBz('tex/wrad/arms.glb',function(gl){
           window._wradOK=1;
           try{
             var a=gl.scene;
@@ -3533,7 +3534,7 @@ window._vmAKM=function(){
   try{
     if(window._vmAKMG)return 'exists';
     var g=new THREE.Group(); g.name='vmAKM'; window._vmAKMG=g; GC.add(g);
-    new THREE.GLTFLoader().load('tex/fpsakm/akm_rig.glb',function(gl){
+    loadGLBz('tex/fpsakm/akm_rig.glb',function(gl){
       var sc=gl.scene; sc.traverse(function(m){if(m.isMesh){m.frustumCulled=false;}});
       g.add(sc); window._vmAKMS=sc;
       try{ window._vmAKMMix=new THREE.AnimationMixer(sc);
