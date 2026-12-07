@@ -740,6 +740,33 @@ function _batchGlows(){
 // ---------- zombie model (OpenGameArt "Male City Zombie" by Rikindle3D, CC0) + retargeted animations
 var OGA={ready:false,clips:{},models:[]};
 (function(){
+ // ---- gzip transport for the .fbx assets.
+ // GitHub Pages does not compress .fbx, and they are most of what the phone downloads: the four
+ // zombie animation clips alone are 2 MB raw and 380 KB gzipped. We fetch <url>.gz, gunzip it with
+ // fflate (already bundled), and hand the loader the exact same bytes it would have received, so
+ // rigs, clips and materials are untouched and only the transfer shrinks. Any failure (missing .gz,
+ // no fetch, bad header, parse error) falls through to the original request, so this can never
+ // break a load that used to work.
+ (function(){
+  function gz(url,ok,fail){
+   if(!window.fetch)return fail();
+   fetch(url+'.gz',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('gz '+r.status);return r.arrayBuffer()}).then(function(ab){
+    var u=new Uint8Array(ab);
+    if(u[0]===0x1f&&u[1]===0x8b){if(!window.fflate||!window.fflate.gunzipSync)return fail();u=window.fflate.gunzipSync(u)}
+    ok(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength))}).catch(function(){fail()})}
+  function wrap(proto,parseIt){
+   var orig=proto.load;if(!orig)return;
+   proto.load=function(url,ok,prog,err){
+    var self=this;
+    if(!/\.fbx(\?|$)/i.test(String(url)))return orig.call(self,url,ok,prog,err);
+    var base=String(url).substring(0,String(url).lastIndexOf('/')+1);
+    gz(url,function(ab){
+     var r;try{r=parseIt.call(self,ab,base,ok,err)}catch(e){return err&&err(e)}
+     if(r!==undefined&&ok)ok(r)},
+     function(){orig.call(self,url,ok,prog,err)})}}
+  if(window.THREE&&THREE.FBXLoader)wrap(THREE.FBXLoader.prototype,function(ab,base){return this.parse(ab,base)});
+ })();
  var L=new THREE.FBXLoader();
  var chars=['Copzombie_L_Actisdato','Adam'],LATE=['Zombiegirl','Yaku'];
  var files={Idle:'ZombieIdle',Walk:'ZombieWalk',Run:'ZombieRun',Attack:'ZombieAttack'};
