@@ -156,6 +156,7 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 #mdbf .st{margin-top:4px;font:800 17px 'Cairo',sans-serif;color:#ffd23c;letter-spacing:3px}
 #mdbf .st .off,.mnode .st .off{color:#3a4653}
 .mnode .st{margin-top:3px;font:800 9px 'Cairo',sans-serif;color:#ffd23c;letter-spacing:1.5px}
+#ppperf{margin:-8px 0 10px;font:600 11.5px 'Cairo',sans-serif;color:#8b98a8;direction:rtl;text-align:center}#ppperf:empty{display:none}
 #profpick{position:fixed;inset:0;height:100dvh;box-sizing:border-box;background:#05080fee;display:none;align-items:flex-start;justify-content:center;z-index:70;direction:rtl;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:calc(var(--sat) + 16px) 10px calc(var(--sab) + 16px)}
 #ppbox{background:#0b1119f5;border:1px solid #ffd23c55;border-radius:16px;padding:18px 20px;margin:auto;min-width:250px;max-width:84vw;max-height:calc(100dvh - 44px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:9px;color:#fff;font:700 14px 'Cairo',sans-serif;box-shadow:0 12px 40px #000c}
 #pph{font:800 20px 'Cairo',sans-serif;color:#ffd23c;text-align:center;margin-bottom:2px}
@@ -329,10 +330,10 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 </div>
 <div id="banner"></div><div id="mbrf"></div><div id="mdbf"></div><div id="toast"></div><div id="fade"></div><div id="heal">+60</div><div id="scope"></div><div id="shop"></div><div id="wdet"></div><div id="miss"></div><div id="map"></div><div id="eq"></div><div id="dd"><div id="ddA"></div></div>
 <div id="zoom" class="btn" style="display:none">زوم</div><div id="fire" class="btn"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4 0 6.5-2.6 6.5-6 0-4.2-4-6.4-4.6-10.6C11 6 9.2 8 9.2 10c-1-.6-1.6-1.6-1.8-2.8C6 9.2 5.5 11 5.5 13c0 3.9 2.6 8 6.5 8Z"/></svg><span>نار</span></div><div id="rel" class="btn"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.6 5.9"/><path d="M20 4.5V9h-4.5"/><path d="M12 8.5v4.2l2.8 1.7"/></svg><span>عمّر</span></div><div id="swap" class="btn"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><span>بدّل</span></div><div id="nade" class="btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="6.4"/><path d="M12 7.6V5h3"/></svg><span>قنبلة</span><small>x0</small></div><div id="med" class="btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>علاج</span><small>x0</small></div><div id="shopbtn" class="btn">متجر</div><div id="missbtn" class="btn">مهام</div><div id="mapbtn" class="btn">خريطة</div><div id="pause" class="btn">II</div><div id="crbtn" class="btn">i</div><div id="cred"><div id="credh">المصادر</div><div id="credl"></div><button id="credx">قفل</button></div>
-<div id="profpick"><div id="ppbox"><div id="pph">مين بيلعب؟</div><button id="ppstart">▶ ابدأ اللعب</button><div id="ppio"><button id="ppexp">⬇ تصدير التقدم</button><button id="ppimp">⬆ استيراد التقدم</button></div><textarea id="impbox" spellcheck="false" autocomplete="off"></textarea><button id="ppload">حمّل التقدم من النص</button><div id="proflist"></div><div id="ppnew"><input id="ppname" maxlength="12" placeholder="اسم اللاعب"><button id="ppadd">لاعب جديد</button></div></div></div>
+<div id="profpick"><div id="ppbox"><div id="pph">مين بيلعب؟</div><div id="ppperf"></div><button id="ppstart">▶ ابدأ اللعب</button><div id="ppio"><button id="ppexp">⬇ تصدير التقدم</button><button id="ppimp">⬆ استيراد التقدم</button></div><textarea id="impbox" spellcheck="false" autocomplete="off"></textarea><button id="ppload">حمّل التقدم من النص</button><div id="proflist"></div><div id="ppnew"><input id="ppname" maxlength="12" placeholder="اسم اللاعب"><button id="ppadd">لاعب جديد</button></div></div></div>
 <div id="profbtn" class="btn">لاعب</div>
 <div id="over"><div id="overt">إنت مت</div><div id="overs" style="font-size:20px;font-weight:600"></div><button id="again">العب تاني</button><button id="crbtn2" style="animation:none;background:#333;font-size:14px;padding:8px 18px">المصادر</button></div>
-<div id="load"><div class="ldw"><div class="ldt">بنجهز اللعبة</div><div class="ldb"><i id="ldbi"></i></div><div class="lds" id="lds">بنجيب الملفات…</div></div></div>
+<div id="load"><div class="ldw"><div class="ldt">بنجهز اللعبة</div><div class="ldb"><i id="ldbi"></i></div><div class="lds" id="lds">بنجيب الملفات…</div><div class="lds" id="ldp" style="opacity:.8"></div></div></div>
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
 <script src="SkeletonUtils.js"></script><script src="fflate.min.js"></script><script src="FBXLoader.js"></script>
@@ -380,7 +381,7 @@ var S=new THREE.Scene();S.fog=new THREE.FogExp2(0x05080c,0.034);(function(){var 
 var C=new THREE.PerspectiveCamera(78,W/H,0.1,220);C.position.set(0,1.65,0);S.add(C);
 var HEMI=new THREE.HemisphereLight(0x2a4448,0x1a140a,.80);S.add(HEMI);
 var moon=new THREE.DirectionalLight(0xbfd4e8,2.20);moon.position.set(-7,15,7);
-moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);var mc2=moon.shadow.camera;mc2.left=-16;mc2.right=16;mc2.top=20;mc2.bottom=-10;mc2.near=1;mc2.far=60;moon.shadow.bias=-.0012;moon.shadow.normalBias=.03;S.add(moon);
+moon.castShadow=true;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;moon.shadow.mapSize.set(512,512);var mc2=moon.shadow.camera;mc2.left=-16;mc2.right=16;mc2.top=20;mc2.bottom=-10;mc2.near=1;mc2.far=60;moon.shadow.bias=-.0012;moon.shadow.normalBias=.03;S.add(moon);
 var fillCam=new THREE.DirectionalLight(0x9fb4d0,.85);fillCam.position.set(0.5,3.5,3.0);fillCam.target.position.set(0,1.2,-4);
 // a soft headlamp on the camera so zombies walking in are not pure silhouettes
 var pfL=new THREE.PointLight(0xa8c4e8,1.4,8,2);pfL.position.set(0,0.15,0.3);C.add(pfL);window._pfLight=pfL;S.add(fillCam);S.add(fillCam.target);
@@ -395,12 +396,12 @@ addEventListener('resize',function(){landAdjust()});setTimeout(landAdjust,0);set
 var composer=new THREE.EffectComposer(R);
 composer.addPass(new THREE.RenderPass(S,C));
 var gunPass=new THREE.RenderPass(GS,GC);gunPass.clear=false;gunPass.clearDepth=true;composer.addPass(gunPass);
-var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(Math.max(1,W>>1),Math.max(1,H>>1)),.42,.55,.88);composer.addPass(bloom);
+var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(Math.max(1,W>>2),Math.max(1,H>>2)),.25,.35,.95);composer.addPass(bloom);
 var grade=new THREE.ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=c.rgb*vec3(1.04,1.0,.96)+vec3(-.004,.001,.010)*(1.0-c.rgb);gl_FragColor=c;}'});
 composer.addPass(grade);
 composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
 var film=new THREE.ShaderPass(THREE.FilmShader);film.uniforms.grayscale.value=0;film.uniforms.nIntensity.value=.05;film.uniforms.sIntensity.value=.03;film.uniforms.sCount.value=400;composer.addPass(film);
-var vig=new THREE.ShaderPass(THREE.VignetteShader);vig.uniforms.offset.value=.95;vig.uniforms.darkness.value=1.1;composer.addPass(vig);
+var vig=new THREE.ShaderPass(THREE.VignetteShader);vig.uniforms.offset.value=.95;vig.uniforms.darkness.value=1.1;composer.addPass(vig);film.enabled=false;vig.enabled=false;
 var TL=new THREE.TextureLoader();
 function tex(u,rx,ry){var t=TL.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 function texL(u,rx,ry){var t=TL.load(u);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
@@ -3073,15 +3074,15 @@ function step(dt){if(G.alive&&!G.shopOpen&&!G.paused)G.waveT=(G.waveT||0)+dt;
   lamps.forEach(function(l,i){l.intensity=ENV_LK*(2.6+(Math.sin(T*(9+i)+i)>.985?-1.6:0))});
 }
 function gameOver(){saveNow();var best=0;try{best=parseInt(localStorage.getItem('zhs')||'0')}catch(e){}if(G.score>best){best=G.score;try{localStorage.setItem('zhs',''+best)}catch(e){}}
-  try{document.getElementById('banner').style.opacity=0}catch(e){}var _r=function(k,v,h){return '<div class="ovr'+(h?' hi':'')+'"><span>'+k+'</span><b>'+v+'</b></div>'};document.getElementById('overs').innerHTML='<div id="ovc">'+_r('الموجة',G.wave)+_r('القتلى',G.kills)+_r('في الراس',G.headShots||0)+_r('النقاط',G.score)+_r('أحسن نتيجة',best,G.score>=best&&G.score>0)+'</div>';var o=document.getElementById('over');o.style.display='flex';setTimeout(function(){o.style.opacity=1},30)}
+  try{document.getElementById('banner').style.opacity=0}catch(e){}var _r=function(k,v,h){return '<div class="ovr'+(h?' hi':'')+'"><span>'+k+'</span><b>'+v+'</b></div>'};document.getElementById('overs').innerHTML='<div id="ovc">'+_r('الموجة',G.wave)+_r('القتلى',G.kills)+_r('في الراس',G.headShots||0)+_r('النقاط',G.score)+_r('أحسن نتيجة',best,G.score>=best&&G.score>0)+_r('الأداء',(window._FPS||0)+' ف/ث')+'</div>';var o=document.getElementById('over');o.style.display='flex';setTimeout(function(){o.style.opacity=1},30)}
 
 // ---------- quality tiers (عالي / متوسط / خفيف)
-var TIERS={high:{name:'عالي',q:2,pr:1.40,shadow:1024,bloom:1},med:{name:'متوسط',q:1,pr:1.00,shadow:512,bloom:0},low:{name:'خفيف',q:0,pr:0.85,shadow:0,bloom:0}};
+var TIERS={high:{name:'عالي',q:2,pr:1.00,shadow:512,bloom:1},med:{name:'متوسط',q:1,pr:0.85,shadow:512,bloom:0},low:{name:'خفيف',q:0,pr:0.75,shadow:0,bloom:0}};
 var TIER=(function(){try{var t=localStorage.getItem('ztier');if(t&&TIERS[t])return t}catch(e){}var hc=navigator.hardwareConcurrency||4,dm=navigator.deviceMemory||4,px=window.devicePixelRatio||1;return (hc>=8&&dm>=8&&px>=2)?'high':(hc>=8&&dm>=8?'med':'low')})();
 function setTier(t){if(!TIERS[t])return;TIER=t;try{localStorage.setItem('ztier',t)}catch(e){}
   var c=TIERS[t];AQ.q=c.q;AQ.pr=Math.min(window.devicePixelRatio||1,c.pr);
   if(moon&&moon.shadow){moon.shadow.mapSize.set(c.shadow||512,c.shadow||512);if(moon.shadow.map){moon.shadow.map.dispose();moon.shadow.map=null}}
-  if(bloom)bloom.enabled=!!c.bloom;if(film)film.enabled=t!=='low';if(vig)vig.enabled=t!=='low';
+  if(bloom)bloom.enabled=!!c.bloom;if(film)film.enabled=false;if(vig)vig.enabled=false;
   applyQ();if(G.shopOpen)shopRender()}
 // ---------- shop 3D preview
 var PS=new THREE.Scene();PS.background=(function(){var c=document.createElement('canvas');c.width=4;c.height=128;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#0b121c');g.addColorStop(.62,'#131c28');g.addColorStop(.74,'#26354a');g.addColorStop(.80,'#16202c');g.addColorStop(1,'#070a0e');x.fillStyle=g;x.fillRect(0,0,4,128);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
@@ -3612,8 +3613,8 @@ function qResize(np){AQ.pr=np;R.setPixelRatio(np);R.setSize(W,H);if(composer){co
 function applyQ(){var q=AQ.q;NOPOST=(q<1);var wantShadow=(q>=1);
   if(moon&&moon.castShadow!==wantShadow){moon.castShadow=wantShadow;R.shadowMap.enabled=wantShadow;
     [S,GS].forEach(function(sc){sc.traverse(function(o){if(o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){m.needsUpdate=true})}})})}
-  qResize(Math.min(AQ.pr,q===0?.70:(q===1?.90:Math.min(devicePixelRatio,1.25))))}
-try{applyQ()}catch(e){}
+  qResize(Math.min(AQ.pr,q===0?.70:(q===1?.85:Math.min(devicePixelRatio,1.00))))}
+try{setTier(TIER)}catch(e){}
 function adapt(dt){AQ.acc+=dt;AQ.n++;AQ.calm++;if(AQ.n<45)return;var avg=AQ.acc/AQ.n;AQ.acc=0;AQ.n=0;
   if(avg>.034){AQ.calm=0;AQ.drop=(AQ.drop||0)+1;if(AQ.q>0){AQ.q--;applyQ();return}if(AQ.pr>.72){qResize(Math.max(.70,AQ.pr-.2));return}if((AQ.drop||0)>=3&&TIER!=='low'){try{setTier('low')}catch(e){}AQ.drop=0;return}if((AQ.drop||0)>=5&&AQ.pr>.62){qResize(.62);AQ.drop=0;return}return}
   if(AQ.drop>1){AQ.calm=0;return}
@@ -3621,7 +3622,8 @@ function adapt(dt){AQ.acc+=dt;AQ.n++;AQ.calm++;if(AQ.n<45)return;var avg=AQ.acc/
   if(avg<.019&&AQ.calm>120&&AQ.q<qmax){AQ.q++;applyQ();AQ.calm=0;return}
   var mx=AQ.q===0?.70:(AQ.q===1?.90:Math.min(devicePixelRatio,1.25));
   if(avg<.019&&AQ.pr<mx)qResize(Math.min(mx,AQ.pr+.25))}
-function loop(){requestAnimationFrame(loop);if(window._ctxLost||(CAP&&!window._capLoop)){clock.getDelta();return}var dt=clock.getDelta();adapt(dt);var _hs=0;if(G.hitStop>0){G.hitStop-=dt;_hs=.16}step(Math.min(dt,.05)*(G.shopOpen&&G.shopMid?.12:1)*(_hs||1));render()}
+function _fpsTick(){var t=performance.now();if(!window._fT0){window._fT0=t;window._fN=0;return}window._fN++;var el=t-window._fT0;if(el<1000)return;var f=window._fN*1000/el;window._fN=0;window._fT0=t;window._FPS=Math.round(f);window._fSum=(window._fSum||0)+f;window._fCnt=(window._fCnt||0)+1;if(window._fCnt%2===0){try{localStorage.setItem('zperf',JSON.stringify({fps:Math.round(window._fSum/window._fCnt),tier:TIER,pr:+R.getPixelRatio().toFixed(2),at:Date.now()}))}catch(e){}}}
+function loop(){requestAnimationFrame(loop);_fpsTick();if(window._ctxLost||(CAP&&!window._capLoop)){clock.getDelta();return}var dt=clock.getDelta();adapt(dt);if((window._sf=(window._sf||0)+1)%4===0)R.shadowMap.needsUpdate=true;var _hs=0;if(G.hitStop>0){G.hitStop-=dt;_hs=.16}step(Math.min(dt,.05)*(G.shopOpen&&G.shopMid?.12:1)*(_hs||1));render()}
 window.cap={sim:function(n,dt){for(var i=0;i<n;i++)step(dt)},step:function(n,dt){for(var i=0;i<n;i++)step(dt);render();return Z.length+'/'+G.kills+'/'+G.hp},G:G,Z:Z,S:S,spawn:spawn,play:play,killZ:killZ};
 // ---- contact shadows as one instanced pool: nine zombies used to cost nine draw calls and nine
 // materials for nine flat black circles. Now one draw call; the pool reads each living zombie's
@@ -3695,7 +3697,7 @@ function renderPicker(){var box=document.getElementById('proflist');if(!box)retu
   var p=profsGet();(p?p.list:[]).forEach(function(pr){
     var b=document.createElement('button');b.className='pbtn';b.textContent=pr.name+(pr.id===PROF.id?' \u2713':'');
     b.onclick=function(){chooseProfile(pr.id,pr.name)};box.appendChild(b)})}
-function showPicker(){var el=document.getElementById('profpick');if(!el)return;G.paused=true;renderPicker();el.style.display='flex'}
+function showPicker(){var el=document.getElementById('profpick');if(!el)return;G.paused=true;renderPicker();try{var _p=JSON.parse(localStorage.getItem('zperf')||'null'),_e=document.getElementById('ppperf');if(_e)_e.textContent=(_p&&_p.fps)?('آخر جلسة: '+_p.fps+' فريم/ث · جودة '+((TIERS[_p.tier]&&TIERS[_p.tier].name)||_p.tier)):''}catch(e){}el.style.display='flex'}
 function quickStart(){var p=profsGet()||{list:[]};var cur=p.current&&p.list.filter(function(x){return x.id===p.current})[0];if(cur)chooseProfile(cur.id,cur.name);else addProfile()}
 function chooseProfile(id,name){
   if(PROF.id&&PROF.id!==id)saveNow();
@@ -3791,4 +3793,4 @@ el('credx').addEventListener('pointerdown',function(e){e.preventDefault();e.stop
  b&&b.addEventListener('click',function(){off=true;u();});
  u();window.addEventListener('resize',u);window.addEventListener('orientationchange',function(){off=false;setTimeout(u,150)});})();
 </script>
-</body></html>
+<script>try{var _p=JSON.parse(localStorage.getItem('zperf')||'null');var _l=document.getElementById('ldp');if(_l&&_p&&_p.fps){_l.textContent='آخر جلسة: '+_p.fps+' فريم/ث'+((typeof TIERS!=='undefined'&&TIERS[_p.tier])?' · جودة '+TIERS[_p.tier].name:'')+' · دقة '+_p.pr;}}catch(e){}</script></body></html>
