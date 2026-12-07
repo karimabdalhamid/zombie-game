@@ -740,9 +740,10 @@ var OGA={ready:false,clips:{},models:[]};
 (function(){
  var L=new THREE.FBXLoader();
  var chars=['Copzombie_L_Actisdato','Adam'],LATE=['Zombiegirl','Yaku'];
- var files={Idle:'ZombieIdle',Walk:'ZombieWalk',Run:'ZombieRun',Attack:'ZombieAttack',Hit:'ZombieHitReaction',Death:'ZombieDeath',Scream:'ZombieScream',Spawn:'ZombieSpawnStandUp'};
+ var files={Idle:'ZombieIdle',Walk:'ZombieWalk',Run:'ZombieRun',Attack:'ZombieAttack'};
+ var lateFiles={Hit:'ZombieHitReaction',Death:'ZombieDeath',Scream:'ZombieScream',Spawn:'ZombieSpawnStandUp'};
  var todo=chars.length+Object.keys(files).length,done=0;
- function tick(){if(++done==todo){buildTexv();OGA.ready=true;tryReady();setTimeout(function(){LATE.forEach(function(n){oneChar(n,function(){buildTexv()})})},5000)}}
+ function tick(){if(++done==todo){buildTexv();OGA.ready=true;tryReady();setTimeout(function(){LATE.forEach(function(n){oneChar(n,function(){buildTexv()})})},5000);setTimeout(function(){Object.keys(lateFiles).forEach(function(k){L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+lateFiles[k]+'.fbx',function(a){animBody(k,a);try{(window.Z||[]).forEach(function(z){if(z&&z.A&&z.mxs&&!z.A[k])z.A[k]=z.mxs.map(function(m){return m.clipAction(OGA.clips[k])})})}catch(e){}},undefined,function(e){console.error('late anim fail '+k)})})},6000)}}
  function buildTexv(){var store=OGA.texv||{};OGA.models.forEach(function(cm){if(cm._v)return;cm._v=1;cm.model.traverse(function(x){if(x.isMesh){var ms=Array.isArray(x.material)?x.material:[x.material];ms.forEach(function(m){if(m.map&&m.map.image&&m.map.image.width){var key=(m.name||'')+'|'+m.map.uuid;if(!store[key]){if(!/hair|lash|glass|eye|brow|teeth/i.test(m.name||'')){var v=grungeVariants(m.map,/Body|FuzZombie|Skin|Head|yaku|Ch\d/i.test(m.name||''),3,256);if(v)store[key]=v}}}})}})});OGA.texv=store}
  function unifyRig(o){var sm=[];o.traverse(function(x){if(x.isSkinnedMesh)sm.push(x)});if(sm.length<2)return;
   var master=sm[0].skeleton,byName={};master.bones.forEach(function(b){byName[b.name]=b});
@@ -763,12 +764,14 @@ var OGA={ready:false,clips:{},models:[]};
   if(n==='Adam'){new THREE.GLTFLoader().load('mixamo/chars/characters/Adam.glb',function(g){_ok(g.scene)},undefined,function(e){console.error('char fail '+n);done()});return}
   L.load('mixamo/chars/characters/'+n+'_TPose.fbx',_ok,undefined,function(e){console.error('char fail '+n);done()})}
  chars.forEach(function(n){oneChar(n,tick)});
- Object.keys(files).forEach(function(k){
-  L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+files[k]+'.fbx',function(a){
+ function animBody(k,a){
    var c=a.animations[0];c.name=k;
    c.tracks=c.tracks.filter(function(t){return t.name.indexOf('root.')!==0});
    c.tracks.forEach(function(t){if(/Hips\.position/.test(t.name)&&k!='Death'&&k!='Hit'&&k!='Spawn'){for(var i=0;i<t.values.length;i+=3){t.values[i]=t.values[0];t.values[i+2]=t.values[2]}}});
-   OGA.clips[k]=c;tick()},undefined,function(e){console.error('anim fail '+k);tick()})});
+   OGA.clips[k]=c}
+ Object.keys(files).forEach(function(k){
+  L.load('mixamo/anims/animations/Copzombie_L_Actisdato/'+files[k]+'.fbx',function(a){
+   animBody(k,a);tick()},undefined,function(e){console.error('anim fail '+k);tick()})});
 })();
 var names=['ph_street_lamp_01','ph_covered_car','ph_barrel_03','ph_concrete_road_barrier','ph_wooden_military_crate','ph_old_tyre','ph_trashbag','ph_metal_trash_can','ph_fire_hydrant','ph_ammo_box','ph_apts','ph_aptl'].map(function(n){return n.slice(3)});
 var gun,flash,flashL,GROUND=0;
