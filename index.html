@@ -55,7 +55,14 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 #over{position:fixed;inset:0;height:100dvh;box-sizing:border-box;background:#000b;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:calc(var(--sat) + 18px) 12px calc(var(--sab) + 18px);font:800 34px 'Cairo',sans-serif;opacity:0;transition:opacity .5s}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 #over button{font:700 20px 'Cairo',sans-serif;padding:12px 28px;border-radius:10px;border:0;background:#c21;color:#fff;animation:pulse 1.4s infinite}
-#load{position:fixed;inset:0;background:#05080f;color:#9ab;display:flex;align-items:center;justify-content:center;font:600 18px 'Cairo',sans-serif}
+#load{position:fixed;inset:0;background:#05080f;color:#9ab;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 18px 'Cairo',sans-serif;z-index:60}
+#load .ldw{width:min(250px,66vw);text-align:center}
+#load .ldt{font:700 17px 'Cairo',sans-serif;color:#ece5d2;margin-bottom:11px}
+#load .ldb{height:6px;border-radius:5px;background:#161e29;overflow:hidden}
+#load .ldb>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ffd23c,#ffab1f);transition:width .22s linear}
+#load .ldb.busy>i{background:linear-gradient(90deg,#ffd23c,#ffab1f,#ffe89a,#ffab1f,#ffd23c);background-size:220% 100%;animation:ldsw 1.15s linear infinite}
+@keyframes ldsw{from{background-position:0% 0}to{background-position:-220% 0}}
+#load .lds{margin-top:9px;font:600 12.5px 'Cairo',sans-serif;color:#77818f}
 #nade,#med{width:62px;height:62px;font-size:13px;flex-direction:column;line-height:1.1}#nade small,#med small{font-size:15px;color:#ffd23c}
 #nade{right:calc(var(--sar) + 18px);bottom:calc(var(--sab) + 134px)}
 #med{right:calc(var(--sar) + 92px);bottom:calc(var(--sab) + 134px);border-color:#5fe08aaa}
@@ -325,13 +332,37 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 <div id="profpick"><div id="ppbox"><div id="pph">مين بيلعب؟</div><button id="ppstart">▶ ابدأ اللعب</button><div id="ppio"><button id="ppexp">⬇ تصدير التقدم</button><button id="ppimp">⬆ استيراد التقدم</button></div><textarea id="impbox" spellcheck="false" autocomplete="off"></textarea><button id="ppload">حمّل التقدم من النص</button><div id="proflist"></div><div id="ppnew"><input id="ppname" maxlength="12" placeholder="اسم اللاعب"><button id="ppadd">لاعب جديد</button></div></div></div>
 <div id="profbtn" class="btn">لاعب</div>
 <div id="over"><div id="overt">إنت مت</div><div id="overs" style="font-size:20px;font-weight:600"></div><button id="again">العب تاني</button><button id="crbtn2" style="animation:none;background:#333;font-size:14px;padding:8px 18px">المصادر</button></div>
-<div id="load">ثواني...</div>
+<div id="load"><div class="ldw"><div class="ldt">بنجهز اللعبة</div><div class="ldb"><i id="ldbi"></i></div><div class="lds" id="lds">بنجيب الملفات…</div></div></div>
 <script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
 <script src="SkeletonUtils.js"></script><script src="fflate.min.js"></script><script src="FBXLoader.js"></script>
 <script src="pp/CopyShader.js"></script><script src="pp/LuminosityHighPassShader.js"></script><script src="pp/FilmShader.js"></script><script src="pp/VignetteShader.js"></script><script src="pp/GammaCorrectionShader.js"></script><script src="pp/Pass.js"></script><script src="pp/ShaderPass.js"></script><script src="pp/MaskPass.js"></script><script src="pp/RenderPass.js"></script><script src="pp/EffectComposer.js"></script><script src="pp/UnrealBloomPass.js"></script>
 <script src="audio.js"></script>
 <script>
+
+// ---- loading feedback. The bar moves on real milestones only: files actually received up to 62%,
+// then one step per build phase (city, streets, character, lights). Between milestones the bar shows
+// a slow sweep so a long build reads as "working", never as a stalled download. No timer fakes progress.
+(function(){
+ var bar=document.getElementById('ldbi'),sub=document.getElementById('lds'),load=document.getElementById('load');
+ if(!bar||!load)return;
+ var TOTAL=137,STAGE=[0.62,0.70,0.78,0.86,0.92],stage=0,done=false;
+ var TXT=['بنجيب الملفات…','بنجهز المدينة…','بنجهز الشوارع…','بنجهز الشخصية…','بنجهز الإضاءة…'];
+ window._ldStage=function(n,txt){
+  if(done)return;
+  if(n>stage)stage=n;
+  if(txt)sub.textContent=txt;else if(TXT[stage])sub.textContent=TXT[stage];
+  if(stage>0)bar.parentNode.classList.add('busy');
+  step()};
+ function files(){try{return performance.getEntriesByType('resource').length}catch(e){return 0}}
+ function step(){
+  if(done)return;
+  if(window.READY){bar.style.width='100%';bar.parentNode.classList.remove('busy');done=true;return}
+  var p=stage>0?STAGE[Math.min(stage,STAGE.length-1)]:Math.min(0.62,files()/TOTAL);
+  bar.style.width=(p*100).toFixed(1)+'%';
+  setTimeout(step,200)}
+ step();
+})();
 var SkeletonUtils=THREE.SkeletonUtils;var CAP=/cap=1/.test(location.search);
 var seed=7;function rnd(){if(!CAP)return Math.random();seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
 var W=innerWidth,H=innerHeight;
@@ -1055,7 +1086,7 @@ function playerPose(dt){
   if(PLR.g)PLR.g.rotation.y=((window._pYaw===undefined?G.yaw:window._pYaw)||0)+Math.PI;
   placeGun();
 }
-function tryReady(){if(window.PROPS_READY&&OGA.ready&&!window.READY){calibrate();try{makePlayer()}catch(e){}try{S.remove(fillL);S.remove(rim);if(window.emB)S.remove(window.emB)}catch(e){}try{R.compile(S,C);R.compile(GS,GC)}catch(e){}window.READY=true;document.getElementById('load').style.display='none';if(!CAP)loop()}}
+function tryReady(){if(window.PROPS_READY&&OGA.ready&&!window.READY){try{window._ldStage(3)}catch(e){}calibrate();try{makePlayer()}catch(e){}try{S.remove(fillL);S.remove(rim);if(window.emB)S.remove(window.emB)}catch(e){}try{window._ldStage(2,'بنجهز الإضاءة…')}catch(e){}try{R.compile(S,C);R.compile(GS,GC)}catch(e){}window.READY=true;document.getElementById('load').style.display='none';if(!CAP)loop()}}
 Promise.all(names.map(load)).then(function(){
   var pm=new THREE.PMREMGenerator(R);var es=new THREE.Scene();
   var cv0=document.createElement('canvas');cv0.width=8;cv0.height=256;var x0=cv0.getContext('2d');var g0=x0.createLinearGradient(0,0,0,256);g0.addColorStop(0,'#3b5a8f');g0.addColorStop(.5,'#1b2a45');g0.addColorStop(.62,'#3a2c22');g0.addColorStop(1,'#0c0a09');x0.fillStyle=g0;x0.fillRect(0,0,8,256);
@@ -2021,7 +2052,9 @@ window.wpnLook=function(m,top,rim){m.onBeforeCompile=function(sh){
     if(o.isMesh&&o.geometry&&(o.geometry.type==='CapsuleGeometry'||o.geometry.type==='SphereGeometry')){o.visible=false;n++}});
     return n};
   window._killGloves();setTimeout(window._killGloves,2500);
+  try{window._ldStage(1,'بنجهز المدينة…')}catch(e){}
   _mergeProps();
+  try{window._ldStage(2)}catch(e){}
   buildEnvs();
   window._envMg=[];ENVS.forEach(function(e,i){if(e&&e.g){var r=_mergeEnv(e.g,'env'+i);window._envMg.push([i,r?r.before:0,r?r.merged:0])}});
   window.PROPS_READY=true;tryReady();
