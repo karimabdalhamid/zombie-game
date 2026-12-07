@@ -792,7 +792,13 @@ function makePlayer(){
   var _sk=null;o.traverse(function(m){if(!_sk&&m.isSkinnedMesh&&m.skeleton&&m.skeleton.bones&&m.skeleton.bones.length)_sk=m.skeleton});
   if(_sk)_sk.bones.forEach(function(b){bones[String(b.name).replace(/^mixamorig/,'')]=b});
   var _Q=null;
-  if(pick.name==='Adam'){_Q={};Object.keys(OGA.clips).forEach(function(k){var c=OGA.clips[k].clone();c.tracks=c.tracks.filter(function(t){return /\.quaternion$/.test(t.name)});_Q[k]=c})}
+  if(pick.name==='Adam'){_Q={};Object.keys(OGA.clips).forEach(function(k){var src=OGA.clips[k];var c=src.clone();var tr=[];
+    src.tracks.forEach(function(t){
+      if(/\.quaternion$/.test(t.name)){tr.push(t.clone())}
+      else if(/Hips\.position$/.test(t.name)){var p=t.clone();var x0=p.values[0]*0.01,z0=p.values[2]*0.01;
+        var n=p.values.length/3,sum=0;for(var i=0;i<n;i++)sum+=p.values[i*3+1];var mean=(sum/n)*0.01;
+        for(var i=0;i<p.values.length;i+=3){p.values[i]=x0;p.values[i+1]=mean+(p.values[i+1]*0.01-mean)*2.5;p.values[i+2]=z0}tr.push(p)}
+    });c.tracks=tr;_Q[k]=c})}
   var mixer=new THREE.AnimationMixer(o);var A={};
   ['Idle','Walk','Run'].forEach(function(k){var _c=(_Q&&_Q[k])||OGA.clips[k];if(_c){A[k]=mixer.clipAction(_c);A[k].enabled=true}});
   if(A.Idle){A.Idle.play()}
