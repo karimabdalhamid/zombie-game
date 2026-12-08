@@ -890,7 +890,7 @@ var OGA={ready:false,clips:{},models:[]};
   if(window.THREE&&THREE.FBXLoader)wrap(THREE.FBXLoader.prototype,function(ab,base){return this.parse(ab,base)});
  })();
  var L=new THREE.FBXLoader();
- var chars=['Copzombie_L_Actisdato','Adam'],LATE=['Zombiegirl','Yaku'];
+ var chars=['Copzombie_L_Actisdato'],LATE=['Zombiegirl','Yaku']; // Adam (1.0 MB) is the player body, and the player body is hidden in first person: not worth the bytes
  var files={Idle:'ZombieIdle',Walk:'ZombieWalk',Run:'ZombieRun',Attack:'ZombieAttack'};
  var lateFiles={Hit:'ZombieHitReaction',Death:'ZombieDeath',Scream:'ZombieScream',Spawn:'ZombieSpawnStandUp'};
  var todo=chars.length+Object.keys(files).length,done=0;
