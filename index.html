@@ -702,6 +702,8 @@ function _mergeFacades(){
     if(!same){mat=e.mat.clone();mat.color.setRGB(1,1,1);mat.vertexColors=true;
       if(mat.roughness!==undefined){var rq=0,mq=0;e.items.forEach(function(it){rq+=it.rg;mq+=it.mt});mat.roughness=rq/e.items.length;mat.metalness=mq/e.items.length}
       mat.needsUpdate=true}
+    // untextured batches do not survive the merge: their per-item colours are lost and they draw flat white
+    if(!mat.map){var _sm=window._facSmall||(window._facSmall={batches:0,items:0});_sm.batches++;_sm.items+=e.items.length;return}
     var geo=mg(e.items,!same);if(!geo)return;e.done=1;
     e.items.forEach(function(it){tbm+=tri(it.geo)});
     var mm=new THREE.Mesh(geo,mat);mm.castShadow=e.items[0].sh;mm.receiveShadow=e.items[0].rc;
