@@ -658,6 +658,9 @@ function _mergeFacades(){
   var src=[];S.traverse(function(o){
     if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!o.material||Array.isArray(o.material))return;
     if(!vis(o)||inDyn(o))return;
+    // never merge a mesh whose material carries a custom shader patch (the wpnLook weapon materials):
+    // material.clone() drops onBeforeCompile, so a merged copy would lose its emissive rim and shading
+    if(o.material.onBeforeCompile&&o.material.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)return;
     if(o.geometry&&o.geometry.attributes&&o.geometry.attributes.position&&o.geometry.attributes.position.count>40000)return;
     src.push(o)});
   if(src.length<2)return null;
