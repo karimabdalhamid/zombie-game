@@ -370,6 +370,11 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #profbtn{right:calc(var(--sar) + 100px)!important;top:calc(var(--sat) + 184px)!important}
 
 .hudoff #hud,.hudoff #banner,.hudoff #wv,.hudoff #mbrf,.hudoff #fire,.hudoff #swap,.hudoff #rel,.hudoff #nade,.hudoff #med,.hudoff #zoom,.hudoff #xh,.hudoff #hmk,.hudoff #threat,.hudoff #wrw,.hudoff #bline,.hudoff #bossbar,.hudoff #wprog{display:none!important}
+
+#shopPrev{display:none!important}
+#shcur{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 12px;background:#05070b;border-bottom:1px solid #ffd23c33;font:800 16px 'Cairo',sans-serif;color:#cfd8e2;white-space:nowrap;overflow:hidden}
+#shop.open{display:flex!important;flex-direction:column}
+#shopList{grid-column:auto!important;grid-row:auto!important;height:auto!important;flex:1 1 auto!important;border-right:0!important;border-top:1px solid #ffd23c55!important}
 </style></head><body>
 <div id="vig" class="ov"></div><div id="grain" class="ov"></div><div id="hit" class="ov"></div><div id="xh"><i></i></div><div id="hmk"><i></i><i></i><i></i><i></i></div>
 <div id="hud">
@@ -2536,7 +2541,7 @@ function shopRow(name,sub,price,state,key,pv){var can=G.coins>=price;
 function shopRender(){var h='<div id="shh"><span>المتجر</span><span style="color:#ffd23c">العملات '+G.coins+'</span><span>الصحة '+Math.max(0,Math.round(G.hp))+'</span></div>';
   var _nw=G.shopMid?G.wave:G.wave+1,_nb=(_nw%5==0),_nt=_nb?(1+Math.floor(_nw/2)):(4+_nw*3),_nbr=_nb?0:bruteQuota(_nw);
   h+='<div id="shnxt">الموجة <b>'+_nw+'</b> · <b>'+_nt+'</b> '+( _nb?'زعيم':'زومبي')+(_nbr?' · منهم <b>'+_nbr+'</b> بروت':'')+((!_nb&&screamQuota(_nw))?' · <b>'+screamQuota(_nw)+'</b> زاعقة':'')+'</div>';
-  h+='<div id="shopPrev"><div class="pinfo"><span id="pvName"></span><span id="pvPrice" style="color:#ffd23c"></span></div></div>';
+  h+='<div id="shcur"><span id="pvName"></span><span id="pvPrice" style="color:#ffd23c"></span></div>';
   h+='<div id="shopList">';
   h+='<div id="tierLbl"><span>جودة الرسم</span><span id="tierHint">أخف = أسرع</span></div>';
   var _cq=(typeof AQ!=='undefined'&&AQ)?AQ.q:TIERS[TIER].q;
