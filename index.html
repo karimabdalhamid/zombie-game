@@ -387,6 +387,21 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #missbtn{right:calc(var(--sar) + 82px)!important;top:calc(var(--sat) + 42px)!important}
 #mapbtn{right:calc(var(--sar) + 158px)!important;top:calc(var(--sat) + 42px)!important}}
 .btn{line-height:1.05;padding:0 2px}
+
+#threat{width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;background:rgba(190,32,26,.92)!important;border:2px solid #ff8a7a!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font:900 18px 'Cairo',sans-serif!important;box-shadow:0 3px 12px #000b!important;white-space:nowrap!important;transform:translate(-50%,-50%)}
+#threat.on{opacity:1!important}
+@media (orientation:portrait){
+#hud{padding-top:calc(var(--sat) + 46px)!important}
+#mbrf{top:calc(var(--sat) + 100px)!important}
+#pause,#crbtn,#profbtn,#shopbtn,#mapbtn,#missbtn{position:fixed!important;top:calc(var(--sat) - 2px)!important;height:30px!important;width:auto!important;min-width:0!important;padding:0 7px!important;border-radius:9px!important;font-size:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
+#shopbtn{right:calc(var(--sar) + 2px)!important;top:calc(var(--sat) - 2px)!important}
+#missbtn{right:calc(var(--sar) + 62px)!important;top:calc(var(--sat) - 2px)!important}
+#mapbtn{right:calc(var(--sar) + 122px)!important;top:calc(var(--sat) - 2px)!important}
+#pause{right:calc(var(--sar) + 192px)!important;top:calc(var(--sat) - 2px)!important}
+#crbtn{right:calc(var(--sar) + 232px)!important;top:calc(var(--sat) - 2px)!important}
+#profbtn{right:calc(var(--sar) + 266px)!important;top:calc(var(--sat) - 2px)!important}
+}
+.waveon #profbtn{display:none!important}
 </style></head><body>
 <div id="vig" class="ov"></div><div id="grain" class="ov"></div><div id="hit" class="ov"></div><div id="xh"><i></i></div><div id="hmk"><i></i><i></i><i></i><i></i></div>
 <div id="hud">
@@ -2302,7 +2317,14 @@ function spawn(boss){
   var sh=new THREE.Mesh(window._shGeo||(window._shGeo=new THREE.CircleGeometry(.38,16)),
     window._shMat||(window._shMat=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false})));
   sh.rotation.x=-Math.PI/2;sh.position.y=.02;sh.visible=false;
-  var _dirs=[0,Math.PI/2,Math.PI,-Math.PI/2],_cnt=[0,0,0,0];for(var _zi=0;_zi<Z.length;_zi++){var _zz=Z[_zi];if(!_zz||_zz.dead||!_zz.g)continue;var _ax=_zz.g.position.x-PL.x,_az=_zz.g.position.z-PL.z;if(Math.hypot(_ax,_az)>26)continue;var _qi=Math.round(Math.atan2(_ax,-_az)/(Math.PI/2));_qi=((_qi%4)+4)%4;_cnt[_qi]++}var _di=0;for(var _q=1;_q<4;_q++)if(_cnt[_q]<_cnt[_di])_di=_q;var dist=zRand(5.2,8.4);var _off=((_cnt[_di]===0?-1.35:1.35)+(rnd()-.5)*.7)/dist;var ang=_dirs[_di]+_off;
+  // zombies are born in the player's own view: five slots inside a forward arc of about +-50 degrees
+  var _fw=G.yaw||0,_slots=[-0.85,-0.42,0,0.42,0.85],_cnt=[0,0,0,0,0];
+  for(var _zi=0;_zi<Z.length;_zi++){var _zz=Z[_zi];if(!_zz||_zz.dead||!_zz.g)continue;var _ax=_zz.g.position.x-PL.x,_az=_zz.g.position.z-PL.z;if(Math.hypot(_ax,_az)>26)continue;
+    var _rel=Math.atan2(_ax,-_az)-_fw;while(_rel>Math.PI)_rel-=2*Math.PI;while(_rel<-Math.PI)_rel+=2*Math.PI;
+    var _bs2=0,_bd2=9;for(var _s2=0;_s2<5;_s2++){var _d2=Math.abs(_rel-_slots[_s2]);if(_d2<_bd2){_bd2=_d2;_bs2=_s2}}
+    _cnt[_bs2]++}
+  var _di=0;for(var _q=1;_q<5;_q++)if(_cnt[_q]<_cnt[_di])_di=_q;var dist=zRand(5.2,8.4);
+  var _off=((rnd()-.5)*1.5)/dist;var ang=_fw+_slots[_di]+_off;
   // a zombie must not be born inside a car, a crate or a barrier: keep the fan, but pick the
   // candidate spot with the most clearance (first one that is clearly free wins)
   var _sx=PL.x+Math.sin(ang)*dist,_sz=PL.z-Math.cos(ang)*dist;
@@ -2313,7 +2335,7 @@ function spawn(boss){
       var _sd=window.obsSD(_sx,_sz);
       if(_sd>_bs){_bs=_sd;_bx=_sx;_bz=_sz}
       if(_sd>0.55)break;
-      var _ln=[0,Math.PI/2,Math.PI,-Math.PI/2][Math.floor(rnd()*4)]+(rnd()-.5)*.5,_ds=zRand(4.6,8.4);
+      var _ln=(G.yaw||0)+[-0.85,-0.42,0,0.42,0.85][Math.floor(rnd()*5)]+(rnd()-.5)*.35,_ds=zRand(4.6,8.4);
       _sx=PL.x+Math.sin(_ln)*_ds;_sz=PL.z-Math.cos(_ln)*_ds;
     }
     _sx=_bx;_sz=_bz;window._lastSpawnSD=+_bs.toFixed(2);
@@ -3706,7 +3728,18 @@ function adapt(dt){AQ.acc+=dt;AQ.n++;AQ.calm++;if(AQ.n<45)return;var avg=AQ.acc/
   if(avg<.019&&AQ.pr<mx)qResize(Math.min(mx,AQ.pr+.25))}
 function _stepDown(){var o=['high','med','low'],i=o.indexOf(TIER);if(i<0||i>=o.length-1)return false;var nx=o[i+1];try{setTier(nx)}catch(e){}try{popMsg('نزلنا الجودة لـ'+TIERS[nx].name+' عشان الأداء','#ffd23c')}catch(e){}return true}
 function _fpsTick(){var t=performance.now();if(!window._fT0){window._fT0=t;window._fN=0;return}window._fN++;var el=t-window._fT0;if(el<1000)return;var f=window._fN*1000/el;window._fN=0;window._fT0=t;window._FPS=Math.round(f);window._fSum=(window._fSum||0)+f;window._fCnt=(window._fCnt||0)+1;if(window._fCnt%2===0){try{localStorage.setItem('zperf',JSON.stringify({fps:Math.round(window._fSum/window._fCnt),tier:TIER,pr:+R.getPixelRatio().toFixed(2),at:Date.now()}))}catch(e){}}}
-function _threatTick(){if((window._thf=(window._thf||0)+1)%5)return;try{var el=document.getElementById('threat');if(!el)return;var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw),best=null,bd=1e9;for(var i=0;i<Z.length;i++){var z=Z[i];if(z.dead||!z.g.visible)continue;var dx=z.g.position.x-PL.x,dz=z.g.position.z-PL.z,d=Math.hypot(dx,dz);if(d<1.2||d>11)continue;var cosA=(fx*dx+fz*dz)/d;if(cosA>0.5)continue;if(d<bd){bd=d;best={cos:cosA,cross:fx*dz-fz*dx}}}if(!best){el.classList.remove('on');return}el.textContent=(best.cos<-0.25?'⚠ زومبي وراك':'⚠ زومبي على '+(best.cross>0?'شمالك':'يمينك'));el.classList.add('on')}catch(e){}}
+function _threatTick(){if((window._thf=(window._thf||0)+1)%5)return;try{var el=document.getElementById('threat');if(!el)return;
+var fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw),best=null,bd=1e9;
+for(var i=0;i<Z.length;i++){var z=Z[i];if(z.dead||!z.g.visible)continue;var dx=z.g.position.x-PL.x,dz=z.g.position.z-PL.z,d=Math.hypot(dx,dz);if(d<1.0||d>13)continue;var cosA=(fx*dx+fz*dz)/d;if(cosA>0.55)continue;if(d<bd){bd=d;best={rel:Math.atan2(dx,-dz)-(G.yaw||0)}}}
+if(!best){el.classList.remove('on');return}
+var rel=best.rel;while(rel>Math.PI)rel-=2*Math.PI;while(rel<-Math.PI)rel+=2*Math.PI;
+var W2=innerWidth,H2=innerHeight,rx=W2/2-34,ry=(Math.cos(rel)>0?(H2/2-72):(H2/2-150));
+el.textContent='\u25B2';
+el.style.left=(W2/2+Math.sin(rel)*rx)+'px';
+el.style.top=(H2/2-Math.cos(rel)*ry)+'px';
+el.style.transform='translate(-50%,-50%) rotate('+Math.round(rel*180/Math.PI)+'deg)';
+el.classList.add('on')}catch(e){}}
+
 function loop(){requestAnimationFrame(loop);_fpsTick();_threatTick();if(window._ctxLost||(CAP&&!window._capLoop)){clock.getDelta();return}var dt=clock.getDelta();adapt(dt);if((window._sf=(window._sf||0)+1)%4===0)R.shadowMap.needsUpdate=true;var _hs=0;if(G.hitStop>0){G.hitStop-=dt;_hs=.16}step(Math.min(dt,.05)*(G.shopOpen&&G.shopMid?.12:1)*(_hs||1));render()}
 window.cap={sim:function(n,dt){for(var i=0;i<n;i++)step(dt)},step:function(n,dt){for(var i=0;i<n;i++)step(dt);render();return Z.length+'/'+G.kills+'/'+G.hp},G:G,Z:Z,S:S,spawn:spawn,play:play,killZ:killZ};
 // ---- contact shadows as one instanced pool: nine zombies used to cost nine draw calls and nine
@@ -3737,7 +3770,7 @@ window.cap={sim:function(n,dt){for(var i=0;i<n;i++)step(dt)},step:function(n,dt)
   addEventListener('pointerdown',down);
   addEventListener('pointermove',function(e){
     if(WALK.on&&e.pointerId==WALK.id){WALK.x=Math.max(-1,Math.min(1,(e.clientX-WALK.ax)/70));WALK.y=Math.max(-1,Math.min(1,-(e.clientY-WALK.ay)/70));return}
-    if(!drag||e.pointerId!=drag.id)return;G.yaw=Math.max(-1.5708,Math.min(1.5708,G.yaw-(e.clientX-drag.x)*.0045*(C.fov/58)));G.pitch=Math.max(-.5,Math.min(.5,G.pitch-(e.clientY-drag.y)*.0045*(C.fov/58)));drag.x=e.clientX;drag.y=e.clientY});
+    if(!drag||e.pointerId!=drag.id)return;G.yaw=G.yaw-(e.clientX-drag.x)*.005*(C.fov/58);if(G.yaw>Math.PI)G.yaw-=2*Math.PI;if(G.yaw<-Math.PI)G.yaw+=2*Math.PI;G.pitch=Math.max(-.45,Math.min(.45,G.pitch-(e.clientY-drag.y)*.006*(C.fov/58)));drag.x=e.clientX;drag.y=e.clientY});
   function endDrag(e){if(WALK.on&&e.pointerId==WALK.id){WALK.on=false;WALK.x=0;WALK.y=0;WALK.id=null}if(drag&&e.pointerId==drag.id)drag=null}
   addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
   var fb=document.getElementById('fire'),held=false,fid=null;
@@ -3892,7 +3925,8 @@ function calc(){var off=false;
  ['over','cred','profpick','startsc'].forEach(function(i){var e=document.getElementById(i);if(e&&getComputedStyle(e).display!=='none')off=true});
  document.body.classList.toggle('hudoff',off);}
 new MutationObserver(calc).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
-document.addEventListener('DOMContentLoaded',calc);setTimeout(calc,400);calc();})();</script>
+document.addEventListener('DOMContentLoaded',calc);setTimeout(calc,400);calc();
+setInterval(function(){try{document.body.classList.toggle('waveon',!!(window.G&&G.started&&G.alive))}catch(e){}},500);})();</script>
 <script>(function(){function z(){try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}}
 z();addEventListener('load',z);addEventListener('resize',z);addEventListener('orientationchange',function(){setTimeout(z,120)});
 if(window.visualViewport)visualViewport.addEventListener('resize',z);
