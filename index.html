@@ -85,9 +85,9 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #ddA:before{content:"";position:absolute;left:50%;top:50%;width:280px;height:112px;margin:-56px 0 0 -140px;transform:translateY(calc(-1 * var(--r,160px)));background:radial-gradient(ellipse 42% 100% at 50% 0%,rgba(255,60,44,.98) 0,rgba(255,60,44,.55) 40%,rgba(255,60,44,.14) 62%,rgba(255,60,44,0) 76%);border-radius:0 0 110% 110%}
 #shnxt{padding:2px 14px 6px;color:#cfd6e2;font:700 16px 'Cairo',sans-serif;text-align:center;line-height:1.5}
 #shnxt b{color:#ffd23c}
-#shop,#banner,#toast,#over,#cred{direction:rtl}#shop.open{display:flex}#shop{position:fixed;inset:0;height:100dvh;max-height:100dvh;box-sizing:border-box;display:none;flex-direction:column;background:transparent;color:#fff;font:700 16px 'Cairo',sans-serif;z-index:50;touch-action:pan-y}
+#shop,#banner,#toast,#over,#cred{direction:rtl}#shop.open{display:flex}#shop{position:fixed;inset:0;height:100dvh;max-height:100dvh;box-sizing:border-box;display:none;flex-direction:column;background:#05070b;color:#fff;font:700 16px 'Cairo',sans-serif;z-index:50;touch-action:pan-y}
 #shh{background:#05070bf7;padding:calc(var(--sat) + 8px) 14px 8px;border-bottom:1px solid #ffd23c55}
-#shopPrev{flex:0 0 38vh;min-height:186px;position:relative;background:transparent}
+#shopPrev{flex:0 0 22vh;min-height:104px;max-height:150px;position:relative;background:transparent}
 #shopPrev .pinfo{position:absolute;left:14px;right:14px;bottom:4px;display:flex;justify-content:space-between;align-items:flex-end;font:800 16px 'Cairo',sans-serif;text-shadow:0 2px 8px #000,0 0 3px #000;pointer-events:none}
 #shopList{flex:1 1 auto;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:linear-gradient(#05070bf7,#04060afd);border-top:1px solid #ffd23c55;padding:6px 12px calc(var(--sab) + 10px)}
 #tierLbl{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0;font:800 16px 'Cairo',sans-serif;color:#e8eef5}
@@ -95,7 +95,11 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #tiers{display:flex;gap:6px;margin:4px 0 6px}
 #tiers .tb{flex:1;padding:9px 0;border-radius:9px;border:1px solid #ffffff2e;background:#ffffff12;color:#cfd8e2;font:800 16px 'Cairo',sans-serif;text-align:center}
 #tiers .tb.on{background:#ffd23c;color:#111;border-color:#ffd23c}
-#shh{display:flex;justify-content:space-between;align-items:center;font:800 18.4px 'Cairo',sans-serif;gap:8px}
+#shh{display:flex;justify-content:space-between;align-items:center;font:800 16px 'Cairo',sans-serif;gap:6px;white-space:nowrap;overflow:hidden}
+#shh span{white-space:nowrap}
+#shfoot{flex:0 0 auto;grid-column:1/-1;padding:8px 12px calc(var(--sab) + 8px);background:#05070b;border-top:1px solid #ffd23c44}
+#snext{width:100%;padding:12px;border-radius:11px;border:0;background:linear-gradient(#ffd23c,#e8b416);color:#101418;font:900 17px 'Cairo',sans-serif;box-shadow:0 4px 14px #0008}
+#shstart{flex:0 0 auto;white-space:nowrap;padding:7px 11px;border-radius:10px;border:0;background:linear-gradient(#ffd23c,#e8b416);color:#101418;font:900 16px 'Cairo',sans-serif;box-shadow:0 3px 10px #0007}
 .misson #hud,.misson #banner,.misson #fire,.misson #rel,.misson #swap,.misson #nade,.misson #med,.misson #shopbtn,.misson #pause,.misson #crbtn,.misson #zoom,.misson #xh,.misson #hmk,.misson .btn{display:none!important}
 .wdeton #hud,.wdeton #banner,.wdeton #toast,.wdeton #fire,.wdeton #rel,.wdeton #swap,.wdeton #nade,.wdeton #med,.wdeton #shopbtn,.wdeton #pause,.wdeton #crbtn,.wdeton #zoom,.wdeton #xh,.wdeton #hmk,.wdeton .btn,.wdeton #cred{display:none!important}
 .shopon #hud,.shopon #profbtn,.shopon #mapbtn,.shopon #crbtn,.shopon #bossbar,.shopon #missbtn,.shopon #banner,.shopon #toast,.shopon #fire,.shopon #rel,.shopon #swap,.shopon #nade,.shopon #med,.shopon #shopbtn,.shopon #pause,.shopon #crbtn,.shopon #zoom,.shopon #xh,.shopon #hmk{display:none!important}
@@ -137,7 +141,7 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
  #toast{top:17%;font-size:16px}
  #heal{font-size:43.7px}
  #over{font-size:29.9px;gap:8px}#over button{font-size:19.5px;padding:9px 22px}
- #shop.open{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);height:100%}
+ #shop.open{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
  #shh{grid-column:1/-1;padding:calc(var(--sat) + 6px) 12px 6px;font-size:16px}
  #shopPrev{grid-column:1;grid-row:2;height:100%;min-height:0;flex:none}
  #shopList{grid-column:2;grid-row:2;height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;border-top:0;border-left:0;border-right:1px solid #ffd23c55;padding:4px 10px calc(var(--sab) + 8px)}
@@ -190,11 +194,11 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #ppnew{display:flex;gap:6px;margin-top:2px}
 #ppname{flex:1;min-width:0;padding:9px;border-radius:9px;border:1px solid #ffffff2e;background:#000000a6;color:#fff;font:700 16px 'Cairo',sans-serif}
 #ppadd{padding:9px 12px;border-radius:9px;border:0;background:#1f9d55;color:#fff;font:800 16px 'Cairo',sans-serif}
-#ppstart{width:100%;padding:14px;border-radius:12px;border:0;background:linear-gradient(#ffd23c,#e8b416);color:#101418;font:900 19.5px 'Cairo',sans-serif;box-shadow:0 6px 18px #ffd23c33}
+#ppstart{position:sticky;bottom:0;z-index:2;width:100%;padding:14px;border-radius:12px;border:0;background:linear-gradient(#ffd23c,#e8b416);color:#101418;font:900 19.5px 'Cairo',sans-serif;box-shadow:0 6px 18px #ffd23c33}
 #profbtn{position:fixed;right:calc(var(--sar) + 138px);top:calc(var(--sat) + 108px);width:44px;height:44px;font-size:16px;border-color:#7fd0ffaa;color:#bfe8ff;background:#0a1a24cc}
 @media (orientation:landscape){#profbtn{right:calc(var(--sar) + 138px);top:calc(var(--sat) + 7px);width:36px;height:36px;font-size:16px;padding:0}}
 
-#wdet{position:fixed;inset:0;touch-action:pan-y;overscroll-behavior:contain;display:none;flex-direction:column;direction:rtl;color:#fff;font:700 16px 'Cairo',sans-serif;z-index:60;background:transparent}
+#wdet{position:fixed;inset:0;touch-action:pan-y;overscroll-behavior:contain;display:none;flex-direction:column;direction:rtl;color:#fff;font:700 16px 'Cairo',sans-serif;z-index:60;background:#05070b}
 #wdet.open{display:flex}
 #wdh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--sat) + 10px) 14px 10px;background:#05070bf2;border-bottom:1px solid #ffd23c44}
 #wdh .wt{font:800 19.5px 'Cairo',sans-serif;letter-spacing:.4px}
@@ -364,6 +368,8 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #pause{right:calc(var(--sar) + 100px)!important;top:calc(var(--sat) + 92px)!important}
 #crbtn{right:calc(var(--sar) + 100px)!important;top:calc(var(--sat) + 138px)!important}
 #profbtn{right:calc(var(--sar) + 100px)!important;top:calc(var(--sat) + 184px)!important}
+
+.hudoff #hud,.hudoff #banner,.hudoff #wv,.hudoff #mbrf,.hudoff #fire,.hudoff #swap,.hudoff #rel,.hudoff #nade,.hudoff #med,.hudoff #zoom,.hudoff #xh,.hudoff #hmk,.hudoff #threat,.hudoff #wrw,.hudoff #bline,.hudoff #bossbar,.hudoff #wprog{display:none!important}
 </style></head><body>
 <div id="vig" class="ov"></div><div id="grain" class="ov"></div><div id="hit" class="ov"></div><div id="xh"><i></i></div><div id="hmk"><i></i><i></i><i></i><i></i></div>
 <div id="hud">
@@ -2522,7 +2528,7 @@ function hudB(){var n=_el('nade'),m=_el('med');if(!n)return;
   n.style.opacity=G.grenades>0?1:.45;m.style.opacity=G.medkits>0?1:.45;
   m.classList.toggle('glow',G.medkits>0&&G.hp<40&&G.hp>0);
   _el('hpt').style.color=G.hp<35?'#ff5a4a':'#fff';
-  if(G.shopOpen)shopRender()}
+  if(G.shopOpen&&(window._shc!==G.coins||window._shh!==Math.round(G.hp)))shopRender()}
 function popMsg(t,col){var b=_el('toast');b.textContent=t;b.style.color=col||'#fff';b.style.opacity=1;clearTimeout(popMsg.t);popMsg.t=setTimeout(function(){b.style.opacity=0},1300)}
 function shopRow(name,sub,price,state,key,pv){var can=G.coins>=price;
   var btn=state=='owned'?'<button class="sbuy own" data-k="'+key+'">استخدم</button>':state=='eq'?'<button class="sbuy own" disabled>في إيدك</button>':state=='max'?'<button class="sbuy no" disabled>الحد الأقصى</button>':'<button class="sbuy'+(can?'':' no')+'" data-k="'+key+'">'+price+' عملة</button>';
@@ -2541,9 +2547,12 @@ function shopRender(){var h='<div id="shh"><span>المتجر</span><span style=
   h+=shopRow('ترقية '+WEAPONS[G.weapon].name,'مستوى '+_lv+' من 3 | ضرر +'+Math.round(_lv*12)+'%',_upc,_lv>=3?'max':'buy','up:'+G.weapon,'w:'+G.weapon);
   h+=shopRow('قنبلة يدوية','بتترمي، فتيل 1.7 ثانية، انفجار 5 متر | معاك '+G.grenades,PRICE.nade,G.grenades>=MAXN?'max':'buy','nade','nade');
   h+=shopRow('حقيبة علاج','دوس علاج يرجع 60 صحة، وتنفع في نص القتال | معاك '+G.medkits,PRICE.med,G.medkits>=MAXM?'max':'buy','med','med');
-  h+='<button id="snext">'+(G.shopMid?'كمل':'الموجة الجاية &#9664;')+'</button></div>';
+  h+='</div>';
+  h+='<div id="shfoot"><button id="snext">'+(G.shopMid?'كمل اللعب':'ابدأ الموجة الجاية &#9664;')+'</button></div>';
+  var _l0=_el('shopList'),_st0=_l0?_l0.scrollTop:0;
   _el('shop').innerHTML=h;
-  var l=_el('shopList');if(l)l.scrollTop=0;
+  var l=_el('shopList');if(l)l.scrollTop=_st0;
+  window._shc=G.coins;window._shh=Math.round(G.hp);
   if(window.shopPreview)shopPreview(PVSEL||('w:'+G.weapon));}
 var PVSEL=null;function openShop(mid){G.shopOpen=true;G.shopMid=!!mid;_el('shop').classList.add('open');document.body.classList.add('shopon');shopRender()}
 function closeShop(){G.shopOpen=false;_el('shop').classList.remove('open');document.body.classList.remove('shopon');if(!G.shopMid&&G.between>0)G.between=Math.min(G.between,.6);G.shopMid=false}
@@ -3859,6 +3868,14 @@ el('credx').addEventListener('pointerdown',function(e){e.preventDefault();e.stop
  b&&b.addEventListener('click',function(){off=true;u();});
  u();window.addEventListener('resize',u);window.addEventListener('orientationchange',function(){off=false;setTimeout(u,150)});})();
 </script>
+<script>(function(){
+var P='#shop.open,#wdet.open,#miss.open,#map.open,#eq.open,#over,#profpick,#cred,#startsc';
+function calc(){var off=false;
+ ['shop','wdet','miss','map','eq'].forEach(function(i){var e=document.getElementById(i);if(e&&e.classList.contains('open'))off=true});
+ ['over','cred','profpick','startsc'].forEach(function(i){var e=document.getElementById(i);if(e&&getComputedStyle(e).display!=='none')off=true});
+ document.body.classList.toggle('hudoff',off);}
+new MutationObserver(calc).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
+document.addEventListener('DOMContentLoaded',calc);setTimeout(calc,400);calc();})();</script>
 <script>(function(){function z(){try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}}
 z();addEventListener('load',z);addEventListener('resize',z);addEventListener('orientationchange',function(){setTimeout(z,120)});
 if(window.visualViewport)visualViewport.addEventListener('resize',z);
