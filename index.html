@@ -2406,7 +2406,9 @@ function spawn(boss){
     window.__bmaps=_mm;
   }catch(e){}
   sh.scale.setScalar(1.6)}
-  z.stand=3.15*(z.hs/2.6);z.strikeR=z.stand+.4;
+  // arm's length, not a pole: the old 3.15 m stop distance + 0.4 m reach meant a swing landed
+  // from 3.5 m away, which reads as damage out of nowhere. ~1.6 m stop, ~1.9 m reach.
+  z.stand=Math.max(1.35,1.62*(z.hs/2.6));z.strikeR=z.stand+.28;
   if(boss&&z.A.Scream){z.spawning=z.A.Scream[0].getClip().duration*.92;play(z,'Scream',false,.05);banner('الزعيم وصل')}
   else {z.spawning=z.A.Spawn?z.A.Spawn[0].getClip().duration*.92:0;play(z,'Spawn',false,.05)}if(shamble&&z.A.Walk)z.A.Walk.forEach(function(a){a.timeScale=.6+rnd()*.2});S.add(w);Z.push(z);G.spawned++;return z}
 function play(z,n,loop,fade){var aa=z.A[n];if(!aa||!aa.length||z.cur===aa)return;aa.forEach(function(a,i){a.reset();a.setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,Infinity);a.clampWhenFinished=true;if(z.cur&&z.cur[i])a.crossFadeFrom(z.cur[i],fade||.2,false);a.play()});z.cur=aa}
@@ -3010,7 +3012,7 @@ return}
       var _dl=Math.hypot(p.x,p.z);
       if(_dl<=(z.strikeR||3.55)-.1){z.lungeT=0;z.g.rotation.x=0;if(G.alive){var _d0=z.dmg;z.dmg=Math.round(z.dmg*1.25);hitPlayer(z,p);z.dmg=_d0}}
       else if(z.lungeT<=0){z.lungeT=0;z.g.rotation.x=0;z.stun=.85;try{Audio_.whiff(p)}catch(e){}}}
-    else if(z.run&&d>4.3&&d<6.4&&!(z.wind>0)&&((z.lungeCd=(z.lungeCd||0)-dt)<=0)){z.lungeCd=2.6+rnd()*2.8;z.lungeW=.6;z.lungeT=0;z.dash=0;play(z,'Run',true,.08);try{Audio_.snarl(p,false)}catch(e){}
+    else if(z.run&&d>2.5&&d<4.4&&!(z.wind>0)&&((z.lungeCd=(z.lungeCd||0)-dt)<=0)){z.lungeCd=2.6+rnd()*2.8;z.lungeW=.6;z.lungeT=0;z.dash=0;play(z,'Run',true,.08);try{Audio_.snarl(p,false)}catch(e){}
 }
     else if(z.screamer){var _h=6.8;
       if(d>_h+.6){var _s1=z.speed*(z.buffT>0?1.28:1);p.x-=p.x/d*_s1*dt;p.z-=p.z/d*_s1*dt;z.stp=(z.stp||Math.random()*.5)-dt;if(z.stp<=0){z.stp=.66;Audio_.step(p,false)}play(z,'Walk',true,.2)}
