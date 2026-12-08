@@ -2247,7 +2247,7 @@ function _screamPulse(z){var p=z.g.position;
 function _eyeGlowOff(z){if(z._glow){for(var i=0;i<z._glow.length;i++){var s=z._glow[i];if(s.parent)s.parent.remove(s);if(s.material)s.material.dispose()}z._glow=null}}
 function _eRes(o){o.traverse(function(c){if(c.isMesh){var ms=Array.isArray(c.material)?c.material:[c.material];ms.forEach(function(m){if(m.emissive){m.emissive.setHex(m.userData._ec||0x000000);m.emissiveIntensity=m.userData._ei||0}})}})}
 function bruteQuota(w){return w>=3?Math.min(7,1+Math.floor((w-3)/2)):0}
-function screamQuota(w){return w>=4?Math.min(3,1+Math.floor((w-4)/6)):0}
+function screamQuota(w){return w>=6?Math.min(3,1+Math.floor((w-6)/6)):0}
 // A Mixamo body arrives with one geometry group per body part, all pointing at one of two
 // materials: 8 groups on the standard body, 71 on the Yaku brute. Every group is its own draw
 // call even when the material repeats, so reorder the index buffer by material and collapse the
@@ -2408,12 +2408,12 @@ function spawn(boss){
       else{m.color.multiply(new THREE.Color(1.26,1.19,1.13));if(m.emissive){m.emissive.setHex(0x24201b);m.emissiveIntensity=.18;m.userData._ec=0x24201b;m.userData._ei=.18}}
     })}});
     try{_bruteRim(z)}catch(e){}try{_darkenZ(z)}catch(e){}}
-  if(ztype==='screamer'){z.screamer=true;z.run=false;z.hp=z.hpMax=120;z.speed=1.35+rnd()*.25+G.wave*.04;z.dmg=10;z.stand=6.8;z.pulseT=2.2+rnd()*1.2;G.screamSent=(G.screamSent||0)+1;
+  if(ztype==='screamer'){z.screamer=true;z.run=false;z.hp=z.hpMax=120;z.speed=1.35+rnd()*.25+G.wave*.04;z.dmg=6;z.stand=6.8;z.pulseT=2.2+rnd()*1.2;G.screamSent=(G.screamSent||0)+1;
     o.traverse(function(c){if(c.isMesh){var ms=Array.isArray(c.material)?c.material:[c.material];ms.forEach(function(m){
       if(!m.color)return;m.color.multiply(new THREE.Color(1.30,1.36,1.48));
       if(m.emissive){m.emissive.setHex(0x25303c);m.emissiveIntensity=.20;m.userData._ec=0x25303c;m.userData._ei=.20}})}});
     try{_screamAura(z)}catch(e){}}
-  if(boss){z.boss=true;z.dmg=22;z.hp=z.hpMax=1400;z.speed=.8+G.wave*.03;P.scale.multiplyScalar(1.5);z.hs=hs*1.5;
+  if(boss){z.boss=true;z.dmg=22;z.hp=z.hpMax=900;z.speed=.8+G.wave*.03;P.scale.multiplyScalar(1.7);z.hs=hs*1.7;
   try{
     var _mm=[];
     o.traverse(function(c){if(c.isMesh){var ms=Array.isArray(c.material)?c.material:[c.material];ms.forEach(function(m){
@@ -2431,7 +2431,7 @@ function spawn(boss){
         var isSkin=/body|skin|head|face|flesh/i.test(m.name||'');
         if(m.map&&_byU[m.map.uuid])m.map=_byU[m.map.uuid];
         if(m.color)m.color.multiply(isSkin?new THREE.Color(1.56,1.37,1.26):new THREE.Color(1.12,1.05,1.0));
-        if(m.emissive){m.emissive.setHex(0x2a1e18);m.emissiveIntensity=.13;m.userData._ec=0x2a1e18;m.userData._ei=.13}
+        if(m.emissive){m.emissive.setHex(0x3a1a12);m.emissiveIntensity=.22;m.userData._ec=0x3a1a12;m.userData._ei=.22}
         if(m.roughness!==undefined)m.roughness=Math.max(.35,m.roughness*.8);
       });
     });
@@ -3050,7 +3050,10 @@ return}
       if(d>_h+.6){var _s1=z.speed*(z.buffT>0?1.28:1);p.x-=p.x/d*_s1*dt;p.z-=p.z/d*_s1*dt;z.stp=(z.stp||Math.random()*.5)-dt;if(z.stp<=0){z.stp=.66;Audio_.step(p,false)}play(z,'Walk',true,.2)}
       else if(d<_h-.9){var _s2=z.speed*.5;p.x+=p.x/d*_s2*dt;p.z+=p.z/d*_s2*dt;play(z,'Walk',true,.2)}
       else play(z,'Idle',true,.2);
-      if(z._aura)z._aura.material.opacity=Math.max(.16,z._aura.material.opacity-dt*.5);
+      /* half a second of warning: the ring under the screamer grows and brightens before the pulse */
+      if(z._aura){var _tw=(z.pulseT<=0.55)?(1-Math.max(0,z.pulseT)/0.55):0;
+        if(_tw>0){z._aura.material.opacity=.16+.78*_tw;var _tsc=1+.5*_tw;z._aura.scale.set(_tsc,_tsc,_tsc)}
+        else{z._aura.material.opacity=Math.max(.16,z._aura.material.opacity-dt*.5);z._aura.scale.set(1,1,1)}}
       z.pulseT-=dt;if(z.pulseT<=0){z.pulseT=4.2+rnd()*1.2;_screamPulse(z)}}
     else if(d>(z.stand||3.15)&&!(z.wind>0)){var _sp=z.speed*(z.buffT>0?1.28:1);
       if(z.run){z.dashT=(z.dashT||3)-dt;if(z.dashT<=0){z.dashT=1.5+rnd()*2.4;z.dash=.55;try{Audio_.groan(p)}catch(e){}}
