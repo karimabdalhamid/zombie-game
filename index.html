@@ -20,6 +20,7 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 .cico{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe9a0,#f0b41c 55%,#9a6a06);box-shadow:inset 0 0 0 1.5px #ffeaa0aa,0 0 8px #ffb82466;flex:0 0 auto}
 #cn{font:800 19.5px 'Cairo',sans-serif;color:#ffd23c;letter-spacing:.5px}
 #hudStats{font:700 16px 'Cairo',sans-serif;color:#d6e0ea;background:#0a0e1499;border-radius:9px;padding:2px 9px}
+#hudStats{white-space:nowrap!important;width:auto!important;max-width:none!important}
 #hudStats .dot{padding:0 6px;opacity:.6}
 #hudC{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:26vw}
 #wv{font:800 16px 'Cairo',sans-serif;color:#e8eef6;background:#0a0e14b8;border:1.5px solid #ffffff26;border-radius:14px;padding:4px 14px}
@@ -392,7 +393,7 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #threat.on{opacity:1!important}
 @media (orientation:portrait){
 #hud{padding-top:calc(var(--sat) + 46px)!important}
-#mbrf{top:calc(var(--sat) + 100px)!important}
+#mbrf{top:calc(var(--sat) + 140px)!important}
 #pause,#crbtn,#profbtn,#shopbtn,#mapbtn,#missbtn{position:fixed!important;top:calc(var(--sat) - 2px)!important;height:30px!important;width:auto!important;min-width:0!important;padding:0 7px!important;border-radius:9px!important;font-size:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
 #shopbtn{right:calc(var(--sar) + 2px)!important;top:calc(var(--sat) - 2px)!important}
 #missbtn{right:calc(var(--sar) + 62px)!important;top:calc(var(--sat) - 2px)!important}
