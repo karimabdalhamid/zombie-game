@@ -2339,7 +2339,7 @@ function spawn(boss){
   // a zombie must not be born inside a car, a crate or a barrier: keep the fan, but pick the
   // candidate spot with the most clearance (first one that is clearly free wins)
   var _sx=PL.x+Math.sin(ang)*dist,_sz=PL.z-Math.cos(ang)*dist;
-  for(var _nz=0;_nz<6;_nz++){var _near=false;for(var _k2=0;_k2<Z.length;_k2++){var _o2=Z[_k2];if(!_o2||_o2.dead||!_o2.g)continue;if(Math.hypot(_o2.g.position.x-_sx,_o2.g.position.z-_sz)<1.9){_near=true;break}}if(!_near)break;var _a2=Math.atan2(_sx-PL.x,-(_sz-PL.z))+(rnd()<.5?-.38:.38),_d2=Math.hypot(_sx-PL.x,_sz-PL.z);_sx=PL.x+Math.sin(_a2)*_d2;_sz=PL.z-Math.cos(_a2)*_d2;}
+  for(var _nz=0;_nz<6;_nz++){var _near=false;for(var _k2=0;_k2<Z.length;_k2++){var _o2=Z[_k2];if(!_o2||_o2.dead||!_o2.g)continue;if(Math.hypot(_o2.g.position.x-_sx,_o2.g.position.z-_sz)<1.9){_near=true;break}}if(!_near)break;var _a2=Math.atan2(_sx-PL.x,-(_sz-PL.z))+(rnd()<.5?-.38:.38),_d2=Math.hypot(_sx-PL.x,_sz-PL.z);var _r2=_a2-_fw;while(_r2>Math.PI)_r2-=2*Math.PI;while(_r2<-Math.PI)_r2+=2*Math.PI;if(_r2>0.95)_r2=0.95;if(_r2<-0.95)_r2=-0.95;_a2=_fw+_r2;_sx=PL.x+Math.sin(_a2)*_d2;_sz=PL.z-Math.cos(_a2)*_d2;}
   if(window.obsSD){
     var _bs=-9,_bx=_sx,_bz=_sz;
     for(var _at=0;_at<12;_at++){
