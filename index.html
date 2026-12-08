@@ -938,7 +938,7 @@ function makePlayer(){
   if(!pick)return;
   var o=SkeletonUtils.clone(pick.model);
   o.traverse(function(c){if(!c.isMesh&&!c.isSkinnedMesh)return;var _ms=Array.isArray(c.material)?c.material:[c.material];_ms.forEach(function(m){if(!m||!m.color)return;m.color.multiplyScalar(.62);if(m.color.r!==undefined){m.color.r=Math.min(1,m.color.r*1.10);m.color.b=Math.max(0,m.color.b*0.86)}})});
-  var g=new THREE.Group();var sc=1.8/(pick.h||1.8);o.scale.setScalar(sc);o.position.y=0;g.add(o);S.add(g);
+  var g=new THREE.Group();var sc=1.8/(pick.h||1.8);o.scale.setScalar(sc);o.position.y=0;g.add(o);g.visible=false;S.add(g);
   o.traverse(function(c){if(c.isMesh)c.frustumCulled=false});
   if(pick.name!=='Adam')o.traverse(function(m){if(!m.isSkinnedMesh||!m.skeleton)return;
     try{var nb=m.skeleton.bones.map(function(bn){return o.getObjectByName(bn.name)||bn});
@@ -2358,8 +2358,8 @@ function spawn(boss){
     _eg2.setAttribute('uv',new THREE.Float32BufferAttribute(_EU,2));
     var _eyeMesh=new THREE.Mesh(_eg2,eyeM);_eyeMesh.position.set(0,.10,.065);head.add(_eyeMesh)}
   if(shamble){P.rotation.z=(rnd()<.5?-1:1)*(.08+rnd()*.1);P.rotation.x=.06+rnd()*.08}
-  var z={g:w,P:P,o:o,mx:mxs[0],mxs:mxs,A:A,sh:sh,head:head,hp:(2+(bulk>1.06?1:0))*40+Math.min(G.wave,20)*5,dead:false,speed:((run&&ztype!=='brute')?2.6:shamble?.55+rnd()*.35:1.0+rnd()*.5)+G.wave*.05,run:run&&ztype!=='brute',cur:null,atk:0,hs:hs,stun:0};
-  z.dmg=12;z.ztype=ztype;z.mn=cm.name||'';
+  var z={g:w,P:P,o:o,mx:mxs[0],mxs:mxs,A:A,sh:sh,head:head,hp:Math.round(((2+(bulk>1.06?1:0))*40+Math.max(0,G.wave-1)*8)*(G.wave<=1?0.6:1)),dead:false,speed:(((run&&ztype!=='brute')?2.6:shamble?.55+rnd()*.35:1.0+rnd()*.5)+Math.max(0,G.wave-1)*.06)*(G.wave<=1?0.72:1),run:run&&ztype!=='brute',cur:null,atk:0,hs:hs,stun:0};
+  z.dmg=(G.wave<=1?6:Math.min(30,8+(G.wave-1)*2));z.ztype=ztype;z.mn=cm.name||'';
   if(z.head){try{
     if(!window._eyeSpTex){var _ec=document.createElement('canvas');_ec.width=_ec.height=64;var _ex=_ec.getContext('2d');var _eg=_ex.createRadialGradient(32,32,1,32,32,30);_eg.addColorStop(0,'rgba(255,140,95,1)');_eg.addColorStop(.34,'rgba(255,42,18,.72)');_eg.addColorStop(1,'rgba(150,0,0,0)');_ex.fillStyle=_eg;_ex.beginPath();_ex.arc(32,32,30,0,7);_ex.fill();window._eyeSpTex=new THREE.CanvasTexture(_ec);window._eyeSpTex.encoding=THREE.sRGBEncoding}
     var _ws=new THREE.Vector3();z.head.getWorldScale(_ws);var _iv=1/(_ws.x||1);
@@ -2458,11 +2458,11 @@ var _hitExcl=null;
 function hitTest(origin,dir){
   var best=null,bd=1e9;var r=new THREE.Ray(origin,dir);
   Z.forEach(function(z){if(z.dead||(_hitExcl&&_hitExcl.indexOf(z)>=0))return;
-    var p=z.g.position;var seg0=new THREE.Vector3(p.x,.25,p.z),seg1=new THREE.Vector3(p.x,1.5*z.hs/1.8,p.z);
+    var p=z.g.position;var seg0=new THREE.Vector3(p.x,.15,p.z),seg1=new THREE.Vector3(p.x,1.7*z.hs/1.8,p.z);
     // head first
-    if(z.head){z.head.getWorldPosition(hv);var dh=r.distanceToPoint(hv);if(dh<.17){var d=hv.distanceTo(origin);if(d<bd){bd=d;best={z:z,head:true,point:hv.clone()}}}}
+    if(z.head){z.head.getWorldPosition(hv);var dh=r.distanceToPoint(hv);if(dh<.22){var d=hv.distanceTo(origin);if(d<bd){bd=d;best={z:z,head:true,point:hv.clone()}}}}
     var onSeg=new THREE.Vector3(),on=new THREE.Vector3();var d2=r.distanceSqToSegment(seg0,seg1,on,onSeg);
-    if(d2<.32*.32){var d=on.distanceTo(origin);if(d<bd){bd=d;best={z:z,head:false,point:on.clone()}}}
+    if(d2<.45*.45){var d=on.distanceTo(origin);if(d<bd){bd=d;best={z:z,head:false,point:on.clone()}}}
   });return best}
 function shoot(){
   if(G.paused)return false;
@@ -2940,7 +2940,7 @@ function updHud(){var g=function(i){return document.getElementById(i)};
   var tot=Math.max(1,G.toSpawn||1);var _rw=document.getElementById('wrw');if(_rw)_rw.textContent='جائزة الموجة +'+(50+G.wave*25)+' عملة';g('wprogf').style.width=Math.min(100,Math.round((G.waveKills||0)/tot*100))+'%';
   hudB()}
 function banner(t){var b=document.getElementById('banner');b.textContent=t;b.style.opacity=1;G.banner=2.2;try{var _m=document.getElementById('mline'),_w=document.getElementById('wrw');if(_m)_m.style.opacity=0;if(_w)_w.style.opacity=0;clearTimeout(window._bnT);window._bnT=setTimeout(function(){try{if(_m)_m.style.opacity='';if(_w)_w.style.opacity=''}catch(e){}},2300)}catch(e){}}
-function newWave(){try{Audio_.sting()}catch(e){}G.mod=window.mmod(window.misOf(G.wave));G.modMult=(G.mod&&G.mod.rw)||1;G.bossWave=(G.wave%5==0);G.brutesToSend=G.bossWave?0:bruteQuota(G.wave);G.brutesSent=0;G.screamToSend=G.bossWave?0:screamQuota(G.wave);G.screamSent=0;if(G.mod.id==='armor'&&!G.bossWave)G.brutesToSend=Math.min(9,G.brutesToSend+2);if(G.mod.id==='ammo'){G.MAG=Math.max(8,Math.round(WEAPONS[G.weapon].mag*(G.bossWave?0.8:0.6)));G.mag=G.MAG}try{S.fog.density=(G.mod.id==='fog')?0.055:(ENVS[ENVI]?ENVS[ENVI].fog[1]:0.031)}catch(e){}if(!G.bossWave&&window.WOBJ(G.wave).k==='barrel'){try{var _alive=0;BARRELS.forEach(function(b){if(!b.dead&&b.env===ENVI)_alive++});for(var _bi=_alive;_bi<window.WOBJ(G.wave).n+2;_bi++){var _ang=(_bi*2.1)%6.28,_rr2=4.2+(_bi%3)*1.4;var _bw2=place('barrel_03',PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,.95,rnd()*6);if(_bw2)regBarrel(_bw2,PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,false)}}catch(_e){}}G.toSpawn=G.bossWave?1+Math.floor(G.wave/2):4+G.wave*3;G.spawned=0;G.waveKills=0;G.waveHeads=0;G.waveMaxCombo=0;G.waveT=0;G.waveObjDone=false;G.waveBarrels=0;G.bossDead=false;window._wo=window.WOBJ(G.wave);G.bonus=window.WBON(G.wave);G.bonusOn=false;G.bonusDone=false;G.noHitT=0;if((G.wave-1)%3===0){G.misObjDone=0;G.misHits=0;setTimeout(function(){try{window.misBrief()}catch(e){}},2600)};/* wave title banner removed: the wave counter in the HUD already shows it */updHud()}
+function newWave(){try{Audio_.sting()}catch(e){}G.mod=window.mmod(window.misOf(G.wave));G.modMult=(G.mod&&G.mod.rw)||1;G.bossWave=(G.wave%5==0);G.brutesToSend=G.bossWave?0:bruteQuota(G.wave);G.brutesSent=0;G.screamToSend=G.bossWave?0:screamQuota(G.wave);G.screamSent=0;if(G.mod.id==='armor'&&!G.bossWave)G.brutesToSend=Math.min(9,G.brutesToSend+2);if(G.mod.id==='ammo'){G.MAG=Math.max(8,Math.round(WEAPONS[G.weapon].mag*(G.bossWave?0.8:0.6)));G.mag=G.MAG}try{S.fog.density=(G.mod.id==='fog')?0.055:(ENVS[ENVI]?ENVS[ENVI].fog[1]:0.031)}catch(e){}if(!G.bossWave&&window.WOBJ(G.wave).k==='barrel'){try{var _alive=0;BARRELS.forEach(function(b){if(!b.dead&&b.env===ENVI)_alive++});for(var _bi=_alive;_bi<window.WOBJ(G.wave).n+2;_bi++){var _ang=(_bi*2.1)%6.28,_rr2=4.2+(_bi%3)*1.4;var _bw2=place('barrel_03',PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,.95,rnd()*6);if(_bw2)regBarrel(_bw2,PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,false)}}catch(_e){}}G.toSpawn=G.bossWave?1+Math.floor(G.wave/2):(G.wave<=1?4:3+G.wave*3);G.spawned=0;G.waveKills=0;G.waveHeads=0;G.waveMaxCombo=0;G.waveT=0;G.waveObjDone=false;G.waveBarrels=0;G.bossDead=false;window._wo=window.WOBJ(G.wave);G.bonus=window.WBON(G.wave);G.bonusOn=false;G.bonusDone=false;G.noHitT=0;if((G.wave-1)%3===0){G.misObjDone=0;G.misHits=0;setTimeout(function(){try{window.misBrief()}catch(e){}},2600)};/* wave title banner removed: the wave counter in the HUD already shows it */updHud()}
 // A new run must not wipe what the player paid for. The save already holds coins, bought weapons,
 // upgrades and consumables, so a restart reads them back instead of zeroing them. Wave, score and
 // kills still start a fresh run: only the wallet and the inventory survive.
