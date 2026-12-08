@@ -2312,8 +2312,8 @@ function spawn(boss){
     var _ms=OGA.models.slice().sort(function(a,b){return (b.h||0)-(a.h||0)});
     if(ztype==='brute')cm=_byN(/yaku/i)||_ms[0];else if(ztype==='runner')cm=_byN(/^cop/i)||_ms[_ms.length-1];
     else if(ztype==='boss')cm=_byN(/girl/i)||_ms[0];
-    else cm=(rnd()<.25?OGA.models[0]:OGA.models[1+Math.floor(rnd()*Math.max(1,OGA.models.length-1))]);}
-  else cm={model:OGA.model,h:OGA.h};var o=SkeletonUtils.clone(cm.model);var P=new THREE.Group();var hs=(1.58+rnd()*.38)*1.55;var sc=hs/cm.h;var bulk=.9+rnd()*.25;
+    else cm=(rnd()<.25?OGA.models[0]:(OGA.models[1+Math.floor(rnd()*Math.max(1,OGA.models.length-1))]||OGA.models[0]));}
+  else cm={model:OGA.model,h:OGA.h};if(!cm||!cm.model||!(cm.h>0))return;var o=SkeletonUtils.clone(cm.model);var P=new THREE.Group();var hs=(1.58+rnd()*.38)*1.55;var sc=hs/cm.h;var bulk=.9+rnd()*.25;
   P.scale.set(sc*bulk,sc,sc*bulk);P.position.y=GROUND*hs/1.8;P.add(o);var w=new THREE.Group();w.add(P);
   var PAL=[[.62,.85,.66],[.78,.82,.86],[.75,.72,.66],[.66,.78,.7],[.72,.76,.7],[.7,.72,.78]],pl=PAL[Math.floor(rnd()*PAL.length)],tint=.84+rnd()*.08;
   if(!OGA.bv&&OGA.mats&&OGA.mats.Body.map.image&&OGA.mats.Body.map.image.width){OGA.bv=mkVariants(OGA.mats.Body.map,BDEF);OGA.ov=mkVariants(OGA.mats.Outfit.map,ODEF)}
