@@ -161,6 +161,14 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;position:fixed;inse
 #bline b{color:#fff}
 #bline.done{color:#7dff9b;border-color:#7dff9b77}
 #mbrf,#mdbf{position:fixed;left:50%;top:calc(var(--sat) + 154px);width:90vw;max-width:340px;transform:translate(-50%,-6px);direction:rtl;text-align:right;background:linear-gradient(180deg,#0e1620,#070a0f);border:1px solid #ffd23c66;border-radius:11px;padding:6px 9px;box-shadow:0 10px 26px #000a;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:40}
+
+/* landscape: the mission chip belongs under the wave label, not across the middle of the view */
+@media (orientation:landscape){
+ #mbrf{top:calc(var(--sat) + 50px)!important}
+ /* and the turn buttons drop clear of the ammo pill above them */
+ #tL{top:calc(50% - 34px)!important}
+ #tR{top:calc(50% + 30px)!important}
+}
 #mbrf.on,#mdbf.on{opacity:1;transform:translate(-50%,0)}
 #mbrf .bt,#mdbf .bt{font:800 16px 'Cairo',sans-serif;color:#ffd23c}
 #mbrf .bo,#mdbf .bo{margin-top:3px;font:700 16px 'Cairo',sans-serif;color:#eaf2fa}
