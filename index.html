@@ -159,6 +159,13 @@ html,body{margin:0;height:100%;height:100dvh;background:#000;overflow:hidden;tou
 #mbrf .bt,#mdbf .bt{font:800 11.5px 'Cairo',sans-serif;color:#ffd23c}
 #mbrf .bo,#mdbf .bo{margin-top:3px;font:700 10.5px 'Cairo',sans-serif;color:#eaf2fa}
 #mbrf .bh,#mdbf .bh{margin-top:2px;font:600 9px 'Cairo',sans-serif;color:#93a6b8;line-height:1.5}
+#mline{display:none!important}
+#mbrf{width:auto!important;max-width:92vw!important;padding:4px 10px!important;border-radius:9px!important;white-space:nowrap!important;background:#0a0d13e0!important;border-color:#ffd23c55!important}
+#mbrf .bt{font:800 11px 'Cairo',sans-serif!important;color:#eaf2fa!important}
+#mbrf .bt .pg{color:#ffd23c;margin-left:4px}
+#mbrf .full{display:none}
+#mbrf.open{white-space:normal!important}
+#mbrf.open .full{display:block}
 #mdbf .st{margin-top:4px;font:800 17px 'Cairo',sans-serif;color:#ffd23c;letter-spacing:3px}
 #mdbf .st .off,.mnode .st .off{color:#3a4653}
 .mnode .st{margin-top:3px;font:800 9px 'Cairo',sans-serif;color:#ffd23c;letter-spacing:1.5px}
@@ -2845,6 +2852,7 @@ function updHud(){var g=function(i){return document.getElementById(i)};
     try{var _bz0=null;for(var _q0=0;_q0<Z.length;_q0++){if(Z[_q0].boss&&!Z[_q0].dead){_bz0=Z[_q0];break}}ml.style.visibility=_bz0?'hidden':''}catch(_e0){}
     if(done){ml.className='done';ml.innerHTML='مهمة الموجة خلصت ✓ · +'+wo.r+' عملة'}
     else{ml.className='';ml.innerHTML='مهمة: '+wo.t+' — <b>'+Math.min(pr,wo.n)+'/'+wo.n+'</b> · +'+wo.r+' عملة'}
+    try{var _cp=document.getElementById('mbrf');if(_cp){var _pg=_cp.querySelector('.pg');if(_pg)_pg.textContent=(done?'خلصت ✓':Math.min(pr,wo.n)+'/'+wo.n)}}catch(_e9){}
     ml.onpointerdown=function(e){e.preventDefault();e.stopPropagation();try{openMissions()}catch(_e){}};
   }catch(e){}
   try{var bl=g('bline'),bo=G.bonus;
@@ -2863,7 +2871,7 @@ function updHud(){var g=function(i){return document.getElementById(i)};
   var tot=Math.max(1,G.toSpawn||1);var _rw=document.getElementById('wrw');if(_rw)_rw.textContent='جائزة الموجة +'+(50+G.wave*25)+' عملة';g('wprogf').style.width=Math.min(100,Math.round((G.waveKills||0)/tot*100))+'%';
   hudB()}
 function banner(t){var b=document.getElementById('banner');b.textContent=t;b.style.opacity=1;G.banner=2.2;try{var _m=document.getElementById('mline'),_w=document.getElementById('wrw');if(_m)_m.style.opacity=0;if(_w)_w.style.opacity=0;clearTimeout(window._bnT);window._bnT=setTimeout(function(){try{if(_m)_m.style.opacity='';if(_w)_w.style.opacity=''}catch(e){}},2300)}catch(e){}}
-function newWave(){try{Audio_.sting()}catch(e){}G.mod=window.mmod(window.misOf(G.wave));G.modMult=(G.mod&&G.mod.rw)||1;G.bossWave=(G.wave%5==0);G.brutesToSend=G.bossWave?0:bruteQuota(G.wave);G.brutesSent=0;G.screamToSend=G.bossWave?0:screamQuota(G.wave);G.screamSent=0;if(G.mod.id==='armor'&&!G.bossWave)G.brutesToSend=Math.min(9,G.brutesToSend+2);if(G.mod.id==='ammo'){G.MAG=Math.max(8,Math.round(WEAPONS[G.weapon].mag*(G.bossWave?0.8:0.6)));G.mag=G.MAG}try{S.fog.density=(G.mod.id==='fog')?0.055:(ENVS[ENVI]?ENVS[ENVI].fog[1]:0.031)}catch(e){}if(!G.bossWave&&window.WOBJ(G.wave).k==='barrel'){try{var _alive=0;BARRELS.forEach(function(b){if(!b.dead&&b.env===ENVI)_alive++});for(var _bi=_alive;_bi<window.WOBJ(G.wave).n+2;_bi++){var _ang=(_bi*2.1)%6.28,_rr2=4.2+(_bi%3)*1.4;var _bw2=place('barrel_03',PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,.95,rnd()*6);if(_bw2)regBarrel(_bw2,PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,false)}}catch(_e){}}G.toSpawn=G.bossWave?1+Math.floor(G.wave/2):4+G.wave*3;G.spawned=0;G.waveKills=0;G.waveHeads=0;G.waveMaxCombo=0;G.waveT=0;G.waveObjDone=false;G.waveBarrels=0;G.bossDead=false;window._wo=window.WOBJ(G.wave);G.bonus=window.WBON(G.wave);G.bonusOn=false;G.bonusDone=false;G.noHitT=0;if((G.wave-1)%3===0){G.misObjDone=0;G.misHits=0;setTimeout(function(){try{window.misBrief()}catch(e){}},2600)};if(!G.bossWave&&(G.wave-1)%3!==0)banner('الموجة '+G.wave+(G.wave>1?'  ·  '+ENVNAMES[ENVI]:''));updHud()}
+function newWave(){try{Audio_.sting()}catch(e){}G.mod=window.mmod(window.misOf(G.wave));G.modMult=(G.mod&&G.mod.rw)||1;G.bossWave=(G.wave%5==0);G.brutesToSend=G.bossWave?0:bruteQuota(G.wave);G.brutesSent=0;G.screamToSend=G.bossWave?0:screamQuota(G.wave);G.screamSent=0;if(G.mod.id==='armor'&&!G.bossWave)G.brutesToSend=Math.min(9,G.brutesToSend+2);if(G.mod.id==='ammo'){G.MAG=Math.max(8,Math.round(WEAPONS[G.weapon].mag*(G.bossWave?0.8:0.6)));G.mag=G.MAG}try{S.fog.density=(G.mod.id==='fog')?0.055:(ENVS[ENVI]?ENVS[ENVI].fog[1]:0.031)}catch(e){}if(!G.bossWave&&window.WOBJ(G.wave).k==='barrel'){try{var _alive=0;BARRELS.forEach(function(b){if(!b.dead&&b.env===ENVI)_alive++});for(var _bi=_alive;_bi<window.WOBJ(G.wave).n+2;_bi++){var _ang=(_bi*2.1)%6.28,_rr2=4.2+(_bi%3)*1.4;var _bw2=place('barrel_03',PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,.95,rnd()*6);if(_bw2)regBarrel(_bw2,PL.x+Math.sin(_ang)*_rr2,PL.z-Math.cos(_ang)*_rr2,false)}}catch(_e){}}G.toSpawn=G.bossWave?1+Math.floor(G.wave/2):4+G.wave*3;G.spawned=0;G.waveKills=0;G.waveHeads=0;G.waveMaxCombo=0;G.waveT=0;G.waveObjDone=false;G.waveBarrels=0;G.bossDead=false;window._wo=window.WOBJ(G.wave);G.bonus=window.WBON(G.wave);G.bonusOn=false;G.bonusDone=false;G.noHitT=0;if((G.wave-1)%3===0){G.misObjDone=0;G.misHits=0;setTimeout(function(){try{window.misBrief()}catch(e){}},2600)};/* wave title banner removed: the wave counter in the HUD already shows it */updHud()}
 // A new run must not wipe what the player paid for. The save already holds coins, bought weapons,
 // upgrades and consumables, so a restart reads them back instead of zeroing them. Wave, score and
 // kills still start a fresh run: only the wallet and the inventory survive.
@@ -3348,12 +3356,13 @@ window.misBrief=function(){
   var el=document.getElementById('mbrf');if(!el)return;
   var m=window.misOf(G.wave),wo=window._wo||window.WOBJ(G.wave),a=window.WOBJ(G.wave+1),b=window.WOBJ(G.wave+2);
   var best=(G.stars&&G.stars[m])||0,_md=window.mmod(m);
-  el.innerHTML='<div class="bt">الموجة '+G.wave+' · المهمة '+m+' · '+window.misName(m)+'</div>'+
-    '<div class="bo">نمط '+window.mtheme(m).nm+' · هدفك: '+wo.t+'</div>'+
+  el.innerHTML='<div class="bt"><span class="pg">0/'+wo.n+'</span> '+wo.t+'</div>'+
+    '<div class="full"><div class="bo">الموجة '+G.wave+' · المهمة '+m+' · '+window.misName(m)+' · نمط '+window.mtheme(m).nm+'</div>'+
     '<div class="bh">ظرف المهمة: '+_md.nm+' — '+_md.d+(_md.rw>1?' · +'+Math.round((_md.rw-1)*100)+'٪ عملة':'')+'</div>'+
-    '<div class="bh">٣ موجات · بعدها: '+a.t+' · '+b.t+(best?'<br>أحسن تقييم ليك: '+window._st3(best):'')+'</div>';
-  try{document.getElementById('wrw').style.opacity=0}catch(e){}el.classList.add('on');clearTimeout(window._mbrT);
-  window._mbrT=setTimeout(function(){el.classList.remove('on');try{document.getElementById('wrw').style.opacity=''}catch(e){}},3200);
+    '<div class="bh">٣ موجات · بعدها: '+a.t+' · '+b.t+(best?'<br>أحسن تقييم ليك: '+window._st3(best):'')+'</div></div>';
+  try{document.getElementById('wrw').style.opacity=0}catch(e){}
+  el.classList.remove('open');el.classList.add('on');clearTimeout(window._mbrT);
+  el.onpointerdown=function(e){e.preventDefault();e.stopPropagation();el.classList.toggle('open')};
 };
 window.misDebrief=function(){
   var m=window.misOf(G.wave),o=G.misObjDone||0,hits=G.misHits||0;
