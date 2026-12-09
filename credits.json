@@ -5,7 +5,8 @@
    "asset": "Zombie characters Zombiegirl (W Kurniawan), Yaku (J Ignite), Copzombie (L Actisdato) and zombie animations",
    "author": "Adobe Mixamo",
    "licence": "Mixamo terms (free use in games, no redistribution of raw assets)",
-   "source": "https://www.mixamo.com"
+   "source": "https://www.mixamo.com",
+   "note": "The zombie body now ships as a re-exported GLB (mixamo/chars/characters/Copzombie_L_Actisdato.glb): same Mixamo rig and clips, decimated to 18k triangles, the 4096 base-colour map reduced to 1024. Same licence, nothing new added."
   },
   {
    "asset": "M4A1 assault rifle model",
