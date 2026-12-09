@@ -3027,7 +3027,7 @@ return}
     p.x-=PL.x;p.z-=PL.z;
     var _zx0=p.x,_zz0=p.z;
     var d=Math.hypot(p.x,p.z);
-    if(d<2.35&&d>1e-3){var _k=2.35/d;p.x*=_k;p.z*=_k;d=2.35}   // (stand-off below scales with size)   // never let one clip into the camera
+    var _cm=Math.min(2.35,(z.stand||3.15)-.25);if(d<_cm&&d>1e-3){var _k=_cm/d;p.x*=_k;p.z*=_k;d=_cm}   // (stand-off below scales with size)   // camera stand-off, capped inside the attack range so a zombie can always reach a standing player
     // stall watch: if closing distance stopped for ~0.7 s (wedged behind props) sidestep around
     if(z._dmin===undefined||d<z._dmin-.05||d>z._dmin+1.2){z._dmin=d;z._stall=0}
     else z._stall=(z._stall||0)+dt;
